@@ -1,0 +1,11 @@
+workload,workers,steps_per_second,benchmark_cpu_percent
+Simulator only,1,11984,6.25
+Simulator only,2,28459,12.48
+Simulator only,4,49501,24.95
+Simulator only,8,70380,49.58
+Simulator only,16,90193,94.15
+Synthetic CUDA pipeline,1,10076,7.2
+Synthetic CUDA pipeline,4,35442,27.2
+Synthetic CUDA pipeline,8,50675,50.7
+Synthetic CUDA pipeline,12,52841,66.3
+Synthetic CUDA pipeline,16,54357,73.7
