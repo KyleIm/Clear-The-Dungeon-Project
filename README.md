@@ -19,7 +19,8 @@ A local research project for Dungeon & Rogue, a roguelike on Steam. The goal is 
 | Phase 3B-2 · Training performance | Profiled the PPO runtime and added a separate million-episode launcher with batched CPU inference, CUDA updates, and grouped workers. | [Performance results and launcher](docs/combat_reward_performance.md) |
 | Phase 3B-2 · Million-episode training run | Completed 1,000,000 training episodes. The final checkpoint averaged floor 11.31 versus 3.51 for paired uniform random on 128 evaluation seeds. Both policies recorded zero clears. | [Results and learning curves](docs/combat_rl_1m/training_report.md) |
 | Phase 3C · Constrained Shop Q-learning and Combat PPO | Fresh Combat PPO plus five return-value heads, Phase 3B skill traits in Reward and Shop inputs, and a reproduced 128-seed no-edit reference. | [Design, verification and launchers](docs/constrained_shop_rl.md) |
-| Phase 3C · Constrained Shop at 100,000 episodes | The final fixed panel averaged floor 8.36, reached floor 18, and recorded zero clears. Both Phase 3B-2 references finished higher on the matched panel. | [Results, tables and plot](docs/constrained_shop_rl_100k/README.md) |
+| Phase 3C · Preliminary 100,000 episodes | The final fixed panel averaged floor 8.36 with zero clears. The preliminary run is excluded from the final comparison. | [Results, tables and plot](docs/constrained_shop_rl_100k/README.md) |
+| Phase 3C · 1,000,000-episode run | Fresh initialization, minimum mana per equipped skill, 65,536 replay records per head, and a final 10,000-episode PPO-only tail. Ready for local execution. | [Schedule, validation and launchers](docs/constrained_shop_rl.md) |
 
 Greedy and heuristic baselines and Steam integration are upcoming. The hardware benchmark uses synthetic updates, and the 90% target has yet to be evaluated in Steam.
 

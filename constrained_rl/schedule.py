@@ -1,3 +1,7 @@
-def phase(completed, span):
+def phase(completed, span, budget=None, final_exploitation=0):
     block = completed // span
-    return 'warmup' if block == 0 else 'explore' if block % 2 else 'exploit'
+    if block == 0:
+        return 'warmup'
+    if budget is not None and completed >= budget - final_exploitation:
+        return 'exploit'
+    return 'explore' if block % 2 else 'exploit'

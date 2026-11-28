@@ -7,10 +7,13 @@ from collections import Counter, defaultdict
 from contextlib import closing
 from pathlib import Path
 
+from combat_rl.environment import REWARD_CHOICES, game_data
 from combat_rl.report import EpisodeStats
 from combat_rl.runner import ROOT
+from .features import ITEMS, TYPES, names
 
-NAMES = {'reference_no_edit':'Phase 3B-2 PPO + No-edit Shop','eval':'Constrained policy evaluation','train':'Training'}
+NAMES = {'reference_no_edit':'Phase 3B-2 PPO + No-edit Shop','eval':'Constrained policy evaluation',
+         'eval_pre_q':'Evaluation before Q update','train':'Training'}
 
 
 def read(path):
@@ -62,6 +65,9 @@ def report(directory):
                           ('exit_gold',visit['exit_gold']),('rerolls',visit['rerolls']),
                           ('unused_stats',visit['unused_stat_points']),('remaining_mana',visit['remaining_mana']),
                           ('constraint_violations',visit['constraint_violations'])])
+                if 'minimum_mana_violations' in visit:
+                    c['minimum_mana_violations',visit['minimum_mana_violations']] += 1
+                c.update(('equipped_zero_uses',int(s['uses']==0)) for s in visit['slots'])
                 c.update((name,value) for name,value in visit['stats'].items())
                 c.update([('previous_loadout',' / '.join(visit['old_slots'])),
                           ('loadout',' / '.join(s['skill'] for s in visit['slots'])),
@@ -124,7 +130,38 @@ def report(directory):
           ((step,row['kind'],row['seconds'],row.get('episodes_per_second'),row.get('actions_per_second'),name,value)
            for step,row in updates for name,value in row.items() if name.endswith('_loss') or name.startswith('loss_') or name=='seconds'))
     table(output/'evaluation.csv','step,policy,episodes,actions,seconds',timing)
+    table(output/'shop_mana.csv','split,step,floor,slots,zero_uses,zero_use_rate,minimum_violations',
+          ((*k,c['equipped_zero_uses',0]+c['equipped_zero_uses',1],c['equipped_zero_uses',1],
+            c['equipped_zero_uses',1]/(c['equipped_zero_uses',0]+c['equipped_zero_uses',1]),
+            sum(int(v)*n for (field,v),n in c.items() if field=='minimum_mana_violations'))
+           for k,c in sorted(shop.items()) if c['equipped_zero_uses',0]+c['equipped_zero_uses',1]))
     (output/'resource_snapshots.json').write_text(json.dumps(dict(resources),indent=2)+'\n',encoding='utf-8')
+    before_after = []
+    for (split,step),before in sorted(fixed.items()):
+        if split != 'eval_pre_q' or ('eval',step) not in fixed:
+            continue
+        after = fixed['eval',step]
+        keys = before.keys() & after.keys()
+        if keys:
+            differences = [after[key]-before[key] for key in keys]
+            n = len(keys)
+            before_after.append((step,n,sum(before[k] for k in keys)/n,sum(after[k] for k in keys)/n,
+                                 sum(differences)/n,sum(x>0 for x in differences),sum(x==0 for x in differences),
+                                 sum(x<0 for x in differences)))
+    table(output/'q_evaluation_delta.csv','step,pairs,mean_before,mean_after,mean_delta,farther,tied,shorter',before_after)
+
+    replay = [(step,head,partition,row) for step,boundary in resources
+              for head,buffers in boundary.get('replay_diagnostics',{}).items() for partition,row in buffers.items()]
+    table(output/'replay_occupancy.csv','step,head,partition,experiences,capacity,fraction,compressed_bytes',
+          ((s,h,p,r['count'],r['capacity'],r['count']/r['capacity'],r['compressed_bytes']) for s,h,p,r in replay))
+    skill_names, _ = names(game_data())
+    labels = dict(reward=REWARD_CHOICES,skill=skill_names,mana=skill_names,
+                  gold=tuple('discount '+key for key in skill_names)+ITEMS+TYPES+('Reroll','Hold'))
+    table(output/'replay_distribution.csv','step,head,partition,dimension,value,count,fraction',
+          ((s,h,p,kind,labels[h][int(value)] if kind=='actions' else value,n,
+            n/sum(r[kind].values()) if kind=='absolute_error_sample' else n/r['count'])
+           for s,h,p,r in replay for kind in ('outcomes','progress','episode_blocks','actions','absolute_error_sample')
+           for value,n in r[kind].items()))
 
     lines=['# Phase 3C · Constrained Shop Q-learning and Combat PPO','',
            '| Cohort | Boundary | Episodes | Mean floor | Median | Max | Clears | Clear rate | Timeouts |',
@@ -141,10 +178,21 @@ def report(directory):
     if resources:
         state=resources[-1][1]['state']
         lines+=['',f"Measured training {state['train_seconds']:,.1f} s and evaluation {state['evaluation_seconds']:,.1f} s."]
+        last = resources[-1][1]
+        start = last.get('final_exploitation_start')
+        if start is not None and last['state']['last_eval'] >= start:
+            lines+=['','## Final exploitation', '', '| Boundary | Fixed-panel mean floor | Clear rate |',
+                    '|---:|---:|---:|']
+            for (split,step), group in sorted(groups.items()):
+                if split=='eval' and step >= start:
+                    result = group.summary()
+                    lines.append(f"| {step:,} | {result['mean_floor']:.3f} | {result['clear_rate']:.2%} |")
     lines+=['','![Fixed-panel floor depth and losses](progress.png)','',
             '- [Per-floor reach](floor_reach.csv) and [paired comparisons](paired.csv)',
             '- [Reward selections and legal Q statistics in context](reward_context.csv) and [selected Q bands](q_bands.csv)',
             '- [Shop allocations and purchases](shop.csv), [Combat skills](combat.csv) and [loadout outcomes](loadouts.csv)',
+            '- [Minimum mana and zero-use slots](shop_mana.csv) and [paired pre/post-Q evaluations](q_evaluation_delta.csv)',
+            '- [Replay occupancy](replay_occupancy.csv) and [replay action, age, outcome and absolute-error distributions](replay_distribution.csv)',
             '- [Timeout causes](timeouts.csv), [rollout and loss timing](updates.csv), [evaluation time](evaluation.csv) and [resources and disk](resource_snapshots.json)',
             '', 'Recorded Q estimates are in additional floors, with one extra utility unit for a clear. '
             'Promotion-based experiments from the prior Phase 3C are excluded. Low sample counts in context or loadout tables limit inference.']

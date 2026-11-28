@@ -7,10 +7,33 @@ from simulator import shop as engine
 from .features import ITEMS, TYPES, STATS, encode, names
 
 HOLD, REROLL = 97, 96
+MINIMUM_MANA = 15
 
 
 class ActionLimit(Exception):
     pass
+
+
+def minimum_uses(cost):
+    if cost <= 0:
+        raise ValueError('Minimum mana cannot be assigned to a nonpositive-cost skill')
+    return (MINIMUM_MANA + cost - 1) // cost
+
+
+def minimum_mana_bound(data):
+    """Upper bound even if every positive-cost skill is learned and discounts are independent."""
+    shop = data.config['shop']
+    maxima = []
+    for row in data.skills.values():
+        cost = row['mana_cost']
+        if cost <= 0:
+            continue  # Sacrifice is the engine's fallback action.
+        reduced = cost - shop['skill_cost_reduction_amount']
+        choices = [cost]
+        if reduced >= shop['minimum_reduced_skill_cost']:
+            choices.append(reduced)
+        maxima.append(max(c * minimum_uses(c) for c in choices))
+    return sum(sorted(maxima, reverse=True)[:data.config['slots']['total']])
 
 
 def apply(run, action, *, checked=False):
@@ -136,14 +159,23 @@ def configure(run, scorer, random):
     for key in prefix:
         for _ in range(p.memorized_skills[key]):
             apply(run,('forget',key),checked=True)
+    minimum = {key:minimum_uses(p.skill_costs[key]) for key in prefix}
+    required = sum(p.skill_costs[key] * uses for key, uses in minimum.items())
+    if required > p.current_mana:
+        raise ValueError(f'Legal loadout at floor {g.floor} needs {required} minimum mana, '
+                         f'but has {p.current_mana}: {tuple(prefix)}')
+    for key, uses in minimum.items():
+        for _ in range(uses):
+            apply(run,('memorize',key),checked=True)
     while valid := [ids[key] for key in prefix if p.current_mana>=p.skill_costs[key]]:
         selection = choose(run,scorer,'mana',encode(run,'mana'),valid,random)
         apply(run,('memorize',ordered[selection]),checked=True)
     apply(run,('shop_back',))
     spendable = [i for i in gold_options(g,False)]
     slots = [dict(skill=k,uses=p.memorized_skills[k],mana_cost=p.skill_costs[k]) for k in prefix]
+    minimum_violations = sum(s['uses'] * s['mana_cost'] < MINIMUM_MANA for s in slots)
     valid = (not p.available_points and not spendable and len(slots)==len(equipped)
-             and p.current_mana<min((s['mana_cost'] for s in slots),default=1))
+             and not minimum_violations and p.current_mana<min((s['mana_cost'] for s in slots),default=1))
     if not valid:
         raise AssertionError('Completed shop configuration violates a resource constraint')
     return dict(floor=g.floor, entry_gold=entry_gold, exit_gold=g.gold, gold_spent=entry_gold-g.gold,
@@ -151,4 +183,5 @@ def configure(run, scorer, random):
                 unused_stat_points=p.available_points, remaining_mana=p.current_mana,
                 max_mana=p.max_mana, learned=learned, old_slots=old, slots=slots,
                 spendable_gold=bool(spendable), rerolls=int(run.rerolled),
-                purchases=dict(run.purchases-purchases), constraint_violations=0)
+                purchases=dict(run.purchases-purchases), constraint_violations=0,
+                minimum_mana_violations=minimum_violations)

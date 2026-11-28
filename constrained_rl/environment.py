@@ -72,7 +72,7 @@ class Run(LegacyRun):
         distance = shop_distance(self.game)
         tags = [('overall','all'),('hp',str(hp)),('gold',str(balance)),('stat_drift',relation),
                 ('shop_distance',str(distance))]
-        if self.mode in ('eval','no_edit'):
+        if self.mode in ('eval','eval_pre_q','no_edit'):
             tags += [('learned',k) for k in dict.fromkeys(p.learned_skills) if k!='lock']
             tags += [('equipped',k) for k in p.current_skills if k!='lock']
             tags += [('joint',f'hp={hp};gold={balance};drift={relation};distance={distance}')]
@@ -144,7 +144,7 @@ class Run(LegacyRun):
             row['last_turns'] = tail
         # Exclude unresolved targets. Their episode and timeout telemetry remain in SQLite.
         target = utility(self.floor,row['outcome'])
-        replay = {head:[(x,a,target-f) for x,a,f in records] for head,records in self.experience.items()}
+        replay = {head:[(x,a,target-f,f) for x,a,f in records] for head,records in self.experience.items()}
         row.update(mode=self.mode,skills=dict(self.skills),primitive=dict(self.primitive),
                    loadout_outcomes=[(list(slots),dict(counts)) for slots,counts in self.loadouts.items()],
                    reward_context=[(*k,dict(c)) for k,c in self.context.items()],

@@ -1,8 +1,8 @@
 """Standalone, checkpointed Phase 3C schedule."""
 
 import argparse
-from collections import deque
 from copy import deepcopy
+from functools import partial
 import json
 from pathlib import Path
 from random import Random
@@ -17,13 +17,14 @@ from combat_rl.workers import Workers
 from experiments.random_baseline_large import run_lock
 
 from .features import HEADS
+from .replay import Replay, bucket, pack
 from .schedule import phase
 from .workers import handle
 
 DEFAULT = ROOT/'constrained_rl/training.json'
 REFERENCE = ROOT/'data/combat_reward_rl_optimized/latest.pt'
 PPO_CONFIG = ROOT/'combat_rl/training_optimized.json'
-VERSION = 'constrained-phase3c-2'
+VERSION = 'constrained-phase3c-3'
 
 
 class Store(EpisodeStore):
@@ -45,10 +46,12 @@ def config(path):
     cfg = json.loads(path.read_text(encoding='utf-8'))
     for key in ('episodes','segment_episodes','workers','processes','evaluation_episodes','reference_episodes','rollout_rounds',
                 'checkpoint_rounds','action_cap','stat_candidates','samples_per_head','buffer_per_head',
-                'q_updates','q_batch','disk_reserve_mib'):
+                'q_updates','q_batch','disk_reserve_mib','final_exploitation'):
         if type(cfg[key]) is not int or cfg[key]<1:
             raise ValueError(f'{key} must be a positive integer')
     if (cfg['episodes']%cfg['segment_episodes'] or cfg['workers']%cfg['processes']
+            or cfg['buffer_per_head']%4 or cfg['q_batch']%4 or cfg['final_exploitation']%cfg['segment_episodes']
+            or cfg['final_exploitation']>=cfg['episodes']
             or cfg['device'] not in ('cpu','cuda') or not 0<cfg['q_learning_rate']<1):
         raise ValueError('Inconsistent budget, workers or learning configuration')
     return cfg
@@ -72,7 +75,7 @@ class Experiment:
         self.q = ReturnValues().to(self.device)
         self.ppo_opt = torch.optim.Adam(self.combat.parameters(),lr=self.ppo_cfg['learning_rate'])
         self.q_opt = torch.optim.Adam(self.q.parameters(),lr=cfg['q_learning_rate'])
-        self.replay = {h:deque(maxlen=cfg['buffer_per_head']) for h in HEADS}
+        self.replay = old['replay'] if old else {h:Replay(cfg['buffer_per_head']) for h in HEADS}
         self.rng = Random(seed(cfg['master_seed'],'sample-replay'))
         self.state = dict(episodes=0,started=0,actions=0,rounds=0,last_eval=-1,reference_done=False,
                           train_seconds=0.,evaluation_seconds=0.,wall_seconds=0.)
@@ -86,8 +89,6 @@ class Experiment:
             self.q.load_state_dict(old['q'])
             self.ppo_opt.load_state_dict(old['ppo_opt'])
             self.q_opt.load_state_dict(old['q_opt'])
-            for head, rows in old['replay'].items():
-                self.replay[head].extend(rows)
             self.state.update(old['state'])
             self.active.update(old['active'])
             self.profile.totals.update(old['profiles'][0])
@@ -128,7 +129,7 @@ class Experiment:
         with self.profile.measure('checkpoint'):
             state = dict(version=VERSION,config=self.cfg,identity=self.identity,state=self.state,
                          active=self.active,workers=pool.call('snapshot',dict.fromkeys(self.active)),
-                         marks=self.store.marks(),replay={h:list(q) for h,q in self.replay.items()},
+                         marks=self.store.marks(),replay=self.replay,
                          combat=self.combat.state_dict(),q=self.q.state_dict(),ppo_opt=self.ppo_opt.state_dict(),
                          q_opt=self.q_opt.state_dict(),ppo_cfg=self.ppo_cfg,widths=self.widths,
                          rng=self.rng.getstate(),torch_rng=self.torch.get_rng_state(),
@@ -143,6 +144,7 @@ class Experiment:
 
     def rollout(self,pool,boundary,kind):
         from combat_rl.ppo import Transition, update
+        from .models import predict_values
 
         start = perf_counter()
         prior_episodes,prior_actions = self.state['episodes'],self.state['actions']
@@ -172,9 +174,14 @@ class Experiment:
                     del self.active[slot]
                     finished.append(slot)
                     for head,items in replay.items():
-                        self.replay[head].extend(items)
+                        for x,action,target,decision_floor in items:
+                            self.replay[head].add(pack(x,action,target,self.state['episodes'],row['floor'],
+                                                       row['outcome'],bucket(x,decision_floor)))
                     self.store.episode('train',self.state['episodes'],dict(row,segment=boundary))
             self.refill(pool,finished,boundary,kind)
+        with self.profile.measure('archive_replay'):
+            for head, buffer in self.replay.items():
+                buffer.archive_evicted(partial(predict_values,self.q,head))
         metrics = {}
         if optimize:
             if pending:
@@ -225,7 +232,7 @@ class Experiment:
                 else:
                     del active[slot]
                     finished.append(slot)
-                    self.store.episode('reference_no_edit' if mode=='no_edit' else 'eval',step,row)
+                    self.store.episode('reference_no_edit' if mode=='no_edit' else mode,step,row)
                     completed += 1
             refill(finished)
         elapsed = perf_counter()-begin
@@ -235,9 +242,11 @@ class Experiment:
 
     def run(self,stop,reference):
         from combat_rl.ppo import ActorCritic
-        from .models import train_values
+        from .models import predict_values, train_values
 
         span = self.cfg['segment_episodes']
+        policy_phase = partial(phase,span=span,budget=self.cfg['episodes'],
+                               final_exploitation=self.cfg['final_exploitation'])
         with self.pool(self.profile) as pool:
             if self.old:
                 pool.call('restore',self.old['workers'])
@@ -257,7 +266,8 @@ class Experiment:
                 n = self.state['episodes']
                 if n%span==0 and n!=self.state['last_eval']:
                     self.save(pool)
-                    if n and phase(n-1,span) in ('warmup','explore'):
+                    if n and policy_phase(n-1) in ('warmup','explore'):
+                        self.evaluate(pool,n,self.actor,'eval_pre_q',self.q)
                         start = perf_counter()
                         metrics = train_values(self.q,self.q_opt,self.replay,self.rng,
                                                self.cfg['q_updates'],self.cfg['q_batch'])
@@ -267,15 +277,23 @@ class Experiment:
                                                  replay={h:len(v) for h,v in self.replay.items()}))
                     self.evaluate(pool,n,self.actor,'eval',self.q)
                     self.state['last_eval'] = n
+                    diagnostic_rng = Random(seed(self.cfg['master_seed'],'replay-diagnostics',n))
+                    diagnostics = {head:buffer.diagnostics(partial(predict_values,self.q,head),diagnostic_rng,span,
+                                                          include_actions=head!='stat')
+                                   for head,buffer in self.replay.items()}
                     self.store.update(n,dict(kind='boundary',state=self.state,profile=self.profile.summary(),
                                              resources=self.resources.summary(),
+                                             replay_diagnostics=diagnostics,
+                                             budget=self.cfg['episodes'],
+                                             final_exploitation_start=self.cfg['episodes']-self.cfg['final_exploitation'],
                                              disk_free=disk_usage(self.output).free,
-                                             sqlite_bytes=sum(p.stat().st_size for p in self.output.glob('training.sqlite3*'))))
+                                             sqlite_bytes=sum(p.stat().st_size for p in self.output.glob('training.sqlite3*')),
+                                             checkpoint_bytes=sum(p.stat().st_size for p in self.output.glob('*.pt'))))
                     self.save(pool,archive=True)
                     published = None
                 if n>=stop:
                     return
-                kind = phase(n,span)
+                kind = policy_phase(n)
                 if kind!=published:
                     self.publish(pool,self.q)
                     published = kind
@@ -292,7 +310,7 @@ def train(cfg,output,reference=REFERENCE,*,resume=False,stop=None):
     check = (ROOT/'data').resolve()
     forbidden = {'adaptive_shop_v2','adaptive_shop_v3','baseline_relative_shop','alternating_ppo_dqn',
                  'alternating_combat_shop','baseline_random_1m','baseline_random_1000','combat_reward_rl',
-                 'combat_reward_rl_optimized'}
+                 'combat_reward_rl_optimized','constrained_shop_rl','constrained_shop_traits'}
     if any(output.resolve().is_relative_to(check/name) for name in forbidden) or output.resolve().is_relative_to(reference.resolve().parent):
         raise ValueError('Use a fresh directory outside previous experiments')
     stop = cfg['episodes'] if stop is None else stop
@@ -309,10 +327,10 @@ def train(cfg,output,reference=REFERENCE,*,resume=False,stop=None):
                 raise ValueError('Resume needs the matching SQLite and latest checkpoint')
             old = torch.load(latest,map_location='cpu',weights_only=False)
             if old.get('version')!=VERSION:
-                raise ValueError('This checkpoint uses an incompatible model input schema. Start a fresh run in a separate output directory.')
-            if (any(old['config'][k]!=v for k,v in cfg.items() if k!='episodes')
+                raise ValueError('This checkpoint uses an incompatible replay or run schema. Start a fresh run in a separate output directory.')
+            if (old['config']!=cfg
                     or old['state']['started']>stop):
-                raise ValueError('Resume requires matching settings and a budget above already-started episodes')
+                raise ValueError('Resume requires the original settings and a stop above already-started episodes')
         elif db.exists() or latest.exists():
             raise ValueError('Run directory exists. Resume it or choose a fresh directory.')
         with Store(db,batch_size=1024) as store, Resources() as resources:
