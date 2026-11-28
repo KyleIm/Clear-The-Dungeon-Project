@@ -1,0 +1,22 @@
+{
+  "output": "data/constrained_shop_rl",
+  "master_seed": 384021,
+  "evaluation_seed": 321092,
+  "episodes": 100000,
+  "segment_episodes": 5000,
+  "workers": 12,
+  "processes": 6,
+  "device": "cuda",
+  "evaluation_episodes": 128,
+  "reference_episodes": 128,
+  "rollout_rounds": 128,
+  "checkpoint_rounds": 24,
+  "action_cap": 10000,
+  "stat_candidates": 32,
+  "samples_per_head": 12,
+  "buffer_per_head": 4096,
+  "q_updates": 32,
+  "q_batch": 128,
+  "q_learning_rate": 0.001,
+  "disk_reserve_mib": 1024
+}
