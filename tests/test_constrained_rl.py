@@ -44,6 +44,52 @@ class ConstrainedTests(unittest.TestCase):
         p.current_skills[0],p.current_skills[1] = p.current_skills[1],p.current_skills[0]
         np.testing.assert_array_equal(a,encode(r,'skill',()))
 
+    def test_reward_and_shop_skills_use_phase_3b_traits(self):
+        from combat_rl.environment import scale, skill_features
+        from constrained_rl.features import DIMENSION
+
+        run = self.shop(2)
+        game = run.game
+        key = game.player.current_skills[0]
+        game.reward_skill = key
+        game.player.memorized_skills[key] = 7
+        presence,*traits = skill_features(game,key,run.categories)
+        expected = np.asarray([presence,scale(7,10),*traits],dtype=np.float32)
+        observation = encode(run,'reward')
+        self.assertEqual(observation.shape,(754,))
+        self.assertEqual(DIMENSION,754)
+        np.testing.assert_array_equal(observation[-517:-443],expected)
+        np.testing.assert_array_equal(observation[-73:],np.asarray([presence,*traits],dtype=np.float32))
+        np.testing.assert_array_equal(encode(run,'mana')[-517:-443],expected)
+        expected[1] = 0.
+        np.testing.assert_array_equal(encode(run,'skill',(key,))[-517:-443],expected)
+        np.testing.assert_array_equal(encode(run,'skill')[-517:],0.)
+        game.reward_skill = None
+        np.testing.assert_array_equal(encode(run,'reward')[-73:],0.)
+
+    def test_shop_candidate_trait_input_keeps_action_indices(self):
+        import torch
+        from constrained_rl.features import DIMENSION, INFERENCE_DIMENSION, skill_catalog
+        from constrained_rl.models import ReturnValues, arrays
+        from constrained_rl.workers import score
+
+        run = self.shop(2)
+        q = ReturnValues()
+        self.assertEqual(INFERENCE_DIMENSION,827)
+        self.assertEqual(q.encoder[0].in_features,827)
+        candidates = np.array([0,17,50,87])
+        x = encode(run,'skill')
+        observed = torch.from_numpy(np.repeat(x[None,:],len(candidates),axis=0))
+        with torch.inference_mode():
+            for head,actions in [('skill',candidates),('mana',candidates),('gold',np.array([0,17,96,97]))]:
+                ids = torch.as_tensor(actions)
+                traits = skill_catalog(run.game.data)[np.minimum(actions,88)]
+                conditioned = torch.cat((observed,torch.from_numpy(traits)),dim=-1)
+                expected = q.heads[head](q.encoder(conditioned)).gather(1,ids[:,None]).squeeze(1)*10
+                torch.testing.assert_close(q(head,observed,ids)*10,expected)
+                np.testing.assert_allclose(score(arrays(q),head,x,list(actions)),expected.numpy(),atol=1e-5)
+        self.assertEqual(DIMENSION,len(x))
+
     def test_full_reorder_without_losing_learned_skills(self):
         r = self.shop(4)
         p = r.game.player

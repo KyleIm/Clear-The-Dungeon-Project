@@ -23,7 +23,7 @@ from .workers import handle
 DEFAULT = ROOT/'constrained_rl/training.json'
 REFERENCE = ROOT/'data/combat_reward_rl_optimized/latest.pt'
 PPO_CONFIG = ROOT/'combat_rl/training_optimized.json'
-VERSION = 'constrained-phase3c-1'
+VERSION = 'constrained-phase3c-2'
 
 
 class Store(EpisodeStore):
@@ -308,7 +308,9 @@ def train(cfg,output,reference=REFERENCE,*,resume=False,stop=None):
             if not latest.is_file() or not db.is_file():
                 raise ValueError('Resume needs the matching SQLite and latest checkpoint')
             old = torch.load(latest,map_location='cpu',weights_only=False)
-            if (old.get('version')!=VERSION or any(old['config'][k]!=v for k,v in cfg.items() if k!='episodes')
+            if old.get('version')!=VERSION:
+                raise ValueError('This checkpoint uses an incompatible model input schema. Start a fresh run in a separate output directory.')
+            if (any(old['config'][k]!=v for k,v in cfg.items() if k!='episodes')
                     or old['state']['started']>stop):
                 raise ValueError('Resume requires matching settings and a budget above already-started episodes')
         elif db.exists() or latest.exists():

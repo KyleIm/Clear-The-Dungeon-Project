@@ -14,7 +14,7 @@ The first block and subsequent exploration blocks fit the five return heads at t
 
 ## Shared Q observations and independent output heads
 
-The two-layer Q encoder uses 128 and 64 tanh units. All five heads are trained only during the Q fitting stages. They share a context vector with 859 entries.
+The two-layer Q encoder uses 128 and 64 tanh units. All five heads are trained only during the Q fitting stages. The encoder takes a 754-entry state and a 73-entry candidate vector, for 827 inputs.
 
 | Observation group | Entries |
 |---|---:|
@@ -25,18 +25,37 @@ The two-layer Q encoder uses 128 and 64 tanh units. All five heads are trained o
 | Region one-hot | 11 |
 | Acquired skill mask and current costs indexed by game skill ID | 176 |
 | Purchase-history flags | 5 |
-| Six ordered slot rows with a one-hot skill identity and a use count | 534 |
-| Offered Reward skill one-hot | 88 |
+| Six ordered slot rows with 73 skill traits and a use count each | 444 |
+| Offered Reward skill traits, without a use count | 73 |
+| **State total** | **754** |
+| Candidate action skill traits | 73 |
+| **Q encoder total** | **827** |
+
+| Input group | Phase 3B Combat and Reward PPO | Phase 3C Reward and Shop Q |
+|---|---:|---:|
+| Player | 26 | 26 |
+| Monster | 26 | 0 |
+| Six equipped or planned slots | 444 | 444 |
+| Floor, region and gold | 13 | 13 |
+| Offered Reward skill | 73 | 73 |
+| Phase flag | 1 | 0 |
+| Additional 3C stats, resources, purchase history, acquired skills and costs | 0 | 198 |
+| Candidate action skill traits | 0 | 73 |
+| **Encoder total** | **583** | **827** |
+
+Slot, offer and candidate vectors reuse Phase 3B's `skill_features` directly. Each trait vector contains presence, four type entries, power, accuracy, priority and 65 category entries. A slot also has the Phase 3B scaled use count in its original position. Gold skill discounts, Skill choices and Mana Memorize candidates supply their own traits. Gold purchases, type changes, reroll and hold, along with Reward and Stat actions, supply zeros in the candidate block. The acquired-skill mask and cost columns keep their existing skill ID order. Output IDs and legality masks also retain their existing order.
 
 The relative changes are derived from the observed current and base stats. The engine stores adjusted values, so these features represent the effects of stat ranks without assuming a hidden discrete rank field. Reward sees the current six slots and remaining uses. Gold and Stat receive zeroed slot rows, and Skill receives only the already chosen prefix with zero uses. All three omit remaining mana from the incoming configuration. Mana sees the newly finalized slots, their current allocations and remaining mana. Reward offer fields are zero outside Reward. The next-shop distance is derived from floor and route, with a separate sentinel when no shop remains. The model never receives random state, future encounters, or the identity of the actual future reroll result.
 
 | Head | Action encoding and score |
 |---|---|
 | Reward | Five outputs in Gold, Potion, Initialize, Stat and Exchange order. The game masks unavailable choices. |
-| Gold | 98 outputs for 88 skill discounts, five items, three type changes, Reroll and leaving the gold stage. Each step masks illegal purchases. |
+| Gold | 98 outputs for 88 skill discounts, five items, three type changes, Reroll and leaving the gold stage. Each step masks illegal purchases. Skill discount scores see the discounted skill's traits. |
 | Stat | A scalar scorer reads a full four-coordinate allocation in addition to the 64 encoder outputs. A 32-unit tanh layer evaluates each sampled complete allocation. |
-| Skill | 88 skill outputs. At each position only feasible unchosen skills are scored. |
-| Mana | 88 skill outputs. Each action adds one use to an equipped skill whose cost fits the remaining mana. |
+| Skill | 88 skill outputs. At each position only feasible unchosen skills are scored, using each candidate's traits and the chosen prefix. |
+| Mana | 88 skill outputs. Each action adds one use to an equipped skill whose cost fits the remaining mana. Its score sees that skill's traits. |
+
+For each legal skill-indexed candidate, the network reads the output indexed by that candidate. During a fitting batch it reads the stored action's output. The CPU worker computes the shared state's first-layer contribution once and caches the static skill projections when publishing model weights. The 859-input one-hot Q checkpoints and replay observations use an incompatible schema. Start a new run with the revised encoder in a separate directory if an older run already occupies the default path.
 
 Each replay row records an observed state, the applied or planned legal action, and the actual final utility minus the floor at that decision. Utility is the final floor plus one on a clear. The estimate therefore distinguishes a floor-100 defeat from a clear. All partial Skill and Mana steps receive a Monte Carlo target from the eventual complete build and play trajectory. The model estimates their continuation value and does not score or simulate a completed future trajectory during shop decisions. Action-limit timeouts are stored as telemetry and excluded from target fitting.
 
@@ -70,3 +89,5 @@ The default directory is `data/constrained_shop_rl`. An explicit `--stop-at` sel
 ## Validation
 
 The bounded CUDA fixture ran 60 episodes in three 20-episode segments, from random initialization. It reproduced **13.390625 mean floor over the original 128 no-edit reference seeds**, exercised both learners and differentiated their frozen periods by checkpoint tensors. It resumed using both optimizer states and removed a deliberately inserted SQLite tail beyond the checkpoint watermark. Twenty funded shop fixtures checked full stat and mana allocation, legal spending, and actual reroll RNG movement only when a reroll occurred. A separate test verifies that all five Q outputs can be updated and the worker's float32 inference agrees with PyTorch. This is a lifecycle and rule check. The 100,000-episode training and its performance comparison remain for the local run.
+
+The subsequent encoding-only check compares slot and offer vectors with Phase 3B, tests partial Shop slots, and checks batched legal candidate scores against explicit PyTorch evaluation. No training episodes were run for this encoding revision.

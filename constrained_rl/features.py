@@ -1,14 +1,19 @@
 """Observable inputs for Reward and each constrained Shop decision."""
 
 from functools import lru_cache
+from types import SimpleNamespace
 
 import numpy as np
 
-from combat_rl.environment import CHARACTER_NUMBERS, character_features, scale
+from combat_rl.environment import CHARACTER_NUMBERS, character_features, scale, skill_features
 
 HEADS = ('reward', 'gold', 'stat', 'skill', 'mana')
 SIZES = (5, 98, 1, 88, 88)
-DIMENSION = 859
+SKILL_DIMENSION = 73
+SLOT_DIMENSION = SKILL_DIMENSION + 1
+DIMENSION = 237 + 6 * SLOT_DIMENSION + SKILL_DIMENSION
+INFERENCE_DIMENSION = DIMENSION + SKILL_DIMENSION
+SKILL_ACTION_HEADS = frozenset(('gold', 'skill', 'mana'))
 ITEMS = ('blue_key', 'red_key', 'blue_mana_potion', 'elemental_mana_potion', 'undead_mana_potion')
 TYPES = ('Undead', 'Elemental', 'Beast')
 STATS = ('attack', 'defense', 'hp', 'speed')
@@ -23,6 +28,17 @@ def names(data):
     return ordered, {name:i for i,name in enumerate(ordered)}
 
 
+@lru_cache(maxsize=4)
+def skill_catalog(data):
+    """Reuse Phase 3B's ordered traits, plus a zero row for absent or non-skill actions."""
+    ordered, _ = names(data)
+    categories = tuple(sorted({row['category'] for row in data.skills.values()}))
+    view = SimpleNamespace(data=data)
+    catalog = np.asarray([skill_features(view, key, categories) for key in (*ordered, None)], dtype=np.float32)
+    catalog.flags.writeable = False
+    return catalog
+
+
 def shop_distance(game):
     if game.floor <= 90:
         return (-game.floor) % 10
@@ -32,11 +48,12 @@ def shop_distance(game):
 def encode(run, head, chosen=()):
     game, p = run.game, run.game.player
     ordered, ids = names(game.data)
+    catalog = skill_catalog(game.data)
     known = set(p.learned_skills)
     character = {k:getattr(p,k) for k in (*CHARACTER_NUMBERS,'type','status_conditions')}
     # Shop encodings omit the incoming loadout and quantities. Only Mana sees the newly assigned uses.
     if head=='reward' or head=='mana':
-        slots = [x for x in p.current_skills if x!='lock']
+        slots = p.current_skills
     else:
         slots = chosen
     count = sum(x!='lock' for x in p.current_skills)
@@ -52,15 +69,12 @@ def encode(run, head, chosen=()):
             *(item in p.purchases for item in ITEMS)]
     for slot in range(6):
         key = slots[slot] if slot<len(slots) else None
-        identity = [0.]*88
-        if key is not None:
-            identity[ids[key]] = 1.
-        data.extend(identity)
-        data.append(scale(p.memorized_skills[key],10) if key and head in ('reward','mana') else 0.)
-    offer = [0.]*88
-    if head=='reward' and game.reward_skill in ids:
-        offer[ids[game.reward_skill]] = 1.
-    result = np.asarray(data+offer,dtype=np.float32)
+        presence, *traits = catalog[ids.get(key, len(ordered))]
+        uses = scale(p.memorized_skills.get(key, 0), 10) if head in ('reward', 'mana') else 0.
+        data.extend((presence, uses, *traits))
+    offer = ids.get(game.reward_skill, len(ordered)) if head == 'reward' else len(ordered)
+    data.extend(catalog[offer])
+    result = np.asarray(data,dtype=np.float32)
     if result.shape!=(DIMENSION,):
         raise ValueError(f'Return-value input shape {result.shape}')
     return result
