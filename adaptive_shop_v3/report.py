@@ -1,10 +1,11 @@
 """Publish the V2 metrics plus V3 exploration, selection and long-run diagnostics."""
 
 from collections import Counter, defaultdict
+from functools import partial
 import json
 
 from adaptive_shop.report import report as v2_report
-from baseline_shop.report import csv_table, read_only
+from baseline_shop.report import csv_table, read_only, scan
 from combat_rl.environment import REWARD_CHOICES
 from combat_rl.report import EpisodeStats, _baseline
 
@@ -17,15 +18,17 @@ def report(directory):
                       db.execute('SELECT step,payload FROM boundaries ORDER BY step')]
         if not boundaries or 'disk' not in boundaries[0][1]:
             raise ValueError('Select an experiment started with V3')
-    summary = v2_report(directory)
+    progress = partial(print, flush=True)
+    summary = v2_report(directory, progress=progress)
     exploration = defaultdict(Counter)
     selections = defaultdict(Counter)
     combat = defaultdict(Counter)
     final = defaultdict(EpisodeStats)
     train_seconds = wall_seconds = 0.
     with read_only(dbpath) as db:
-        for step,head,label,fitted,payload in db.execute(
-                'SELECT step,head,label,features IS NOT NULL,payload FROM comparisons'):
+        for step,head,label,fitted,payload in scan(db,
+                'SELECT step,head,label,features IS NOT NULL,payload FROM comparisons',
+                'Global and Local exploration', progress):
             row = json.loads(payload)
             key = row['segment'], row['baseline_version'], ('gold','stats','skills')[head], row['exploration']
             counts = exploration[key]
@@ -33,7 +36,8 @@ def report(directory):
             counts['censored' if label is None else {-1:'loss',0:'tie',1:'win'}[label]] += 1
             if label is not None:
                 counts.update(resolved=1,delta=row['delta'])
-        for split,step,payload in db.execute('SELECT split,step,payload FROM episodes'):
+        for split,step,payload in scan(db, 'SELECT split,step,payload FROM episodes',
+                                       'Combat usage and configuration adoption', progress):
             row = json.loads(payload)
             boundary = row['segment'] if split=='train' else step
             key = split,boundary

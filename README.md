@@ -25,6 +25,7 @@ A local research project for Dungeon & Rogue, a roguelike on Steam. The goal is 
 | Phase 3C · Adaptive Shop V2 | Promotes Shop policies on paired validation and transfers Reward exploration through a separate Q estimator. The first local run stops at 100,000 episodes. | [Design, validation and launchers](docs/adaptive_shop_v2.md) |
 | Phase 3C · Preliminary Adaptive Shop V2 at 100,000 episodes | The incumbent remained at no-edit shops and averaged floor 12.74 after Reward transfer. Final performance comparisons exclude this run. | [Results, tables and plot](docs/adaptive_shop_v2_100k/README.md) |
 | Phase 3C · Adaptive Shop V3 | Mixes Global and Local search, validates head-by-head replacements, and runs through 1,025,000 episodes by default. | [Design, validation and Windows launchers](docs/adaptive_shop_v3.md) |
+| Phase 3C · Adaptive Shop V3 completed | Completed 1,025,000 episodes. The final fixed panel averaged floor 13.28, reached floor 30, and recorded zero clears. No Shop candidate was promoted. | [Final results, tables and plot](docs/adaptive_shop_v3_final/README.md) |
 
 Greedy and heuristic baselines and Steam integration are upcoming. The hardware benchmark uses synthetic updates, and the 90% target has yet to be evaluated in Steam.
 

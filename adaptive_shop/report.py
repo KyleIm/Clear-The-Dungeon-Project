@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 import csv
 import json
 
-from baseline_shop.report import csv_table, read_only, report as common_report
+from baseline_shop.report import csv_table, read_only, report as common_report, scan
 from combat_rl.environment import REWARD_CHOICES
 from combat_rl.report import _weighted_median
 
@@ -13,13 +13,13 @@ def pct(value):
     return f'{value:.2%}'
 
 
-def report(directory):
+def report(directory, *, progress=None):
     database = directory/'training.sqlite3'
     output = directory/'report'
     with read_only(database) as db:
         if not db.execute("SELECT 1 FROM sqlite_master WHERE name='boundaries'").fetchone():
             raise ValueError('Choose a V2 experiment directory')
-    summary = common_report(database,output)
+    summary = common_report(database,output,progress=progress)
     allocations = defaultdict(Counter)
     choices = defaultdict(Counter)
     probes = defaultdict(Counter)
@@ -32,7 +32,8 @@ def report(directory):
         boundaries = [(step,json.loads(p)) for step,p in db.execute('SELECT step,payload FROM boundaries ORDER BY step')]
         experience = list(db.execute('SELECT segment,shop_version,source,action,censored,count(*) '
                                      'FROM reward_experience GROUP BY segment,shop_version,source,action,censored'))
-        for split, step, payload in db.execute('SELECT split,step,payload FROM episodes'):
+        for split, step, payload in scan(db, 'SELECT split,step,payload FROM episodes',
+                                         'Resource and timeout summaries', progress):
             row = json.loads(payload)
             result = results[split,step]
             result.update(games=1, floors=row['floor'], clears=row['outcome']=='cleared')
@@ -67,7 +68,7 @@ def report(directory):
                 for item in probe['timeouts']:
                     timeouts['probe',step,item['floor'],item['monster'],item['branch'],item['signature']] += 1
                     details.write(json.dumps(dict(item,split='probe',step=step))+'\n')
-        for payload, in db.execute('SELECT payload FROM comparisons'):
+        for payload, in scan(db, 'SELECT payload FROM comparisons', 'Counterfactual timeout summaries', progress):
             row = json.loads(payload)
             for item in row['timeouts']:
                 timeouts['counterfactual',row['segment'],item['floor'],item['monster'],item['branch'],item['signature']] += 1

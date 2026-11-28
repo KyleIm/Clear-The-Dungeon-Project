@@ -36,7 +36,16 @@ def allocations(counter, row):
     counter.update(values)
 
 
-def report(database, directory):
+def scan(db, query, label, progress=None):
+    if progress is not None:
+        progress(f'{label}: reading SQLite records')
+    for count, row in enumerate(db.execute(query), 1):
+        if progress is not None and count % 100_000 == 0:
+            progress(f'{label}: {count:,} records read')
+        yield row
+
+
+def report(database, directory, *, progress=None):
     groups = defaultdict(EpisodeStats)
     configurations = defaultdict(Counter)
     contexts = defaultdict(Counter)
@@ -49,7 +58,8 @@ def report(database, directory):
     with read_only(database) as db:
         if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='comparisons'").fetchone():
             raise ValueError('Select a baseline-relative Shop run directory')
-        for split, step, payload in db.execute('SELECT split,step,payload FROM episodes ORDER BY id'):
+        for split, step, payload in scan(db, 'SELECT split,step,payload FROM episodes ORDER BY id',
+                                         'Episode and allocation totals', progress):
             row = json.loads(payload)
             cohort = split, row['segment'] if split == 'train' else step
             groups[cohort].add(row)
@@ -66,8 +76,9 @@ def report(database, directory):
                     tag = (*key, probe['resource'], ' '.join(map(str, probe['action'])),
                            probe['before'], probe['after'])
                     probes[tag].update(n=1, value=probe['score'])
-        for step, version, head, label, has_features, payload in db.execute(
-                'SELECT step,version,head,label,features IS NOT NULL,payload FROM comparisons'):
+        for step, version, head, label, has_features, payload in scan(db,
+                'SELECT step,version,head,label,features IS NOT NULL,payload FROM comparisons',
+                'Shop comparison totals', progress):
             row = json.loads(payload)
             key = (row['segment'], version, HEADS[head], row['shop_floor'])
             counts = labels[key]

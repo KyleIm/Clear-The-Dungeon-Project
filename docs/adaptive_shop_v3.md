@@ -53,6 +53,8 @@ The report adds Global/Local label distributions and offer/selection rates, head
 
 The launchers use the project virtual environment. [Settings](../adaptive_shop_v3/training.json). The training and resume launchers accept `--config`, `--output` and `--stop-at` for an explicit whole-boundary exit. A default run has no confirmation prompts or 100,000-episode stop.
 
+After the final checkpoint is saved, report generation scans the committed SQLite data before the launcher exits. The console identifies that phase and logs record counts during the larger scans. On the completed 31 GiB run this can take several minutes. If only reporting is interrupted, generate the report again with the report launcher.
+
 ## Minimum verification
 
 The 48-episode CUDA integration fixture used three shortened blocks and the actual Phase 3B-2 checkpoint. It recorded eight Global and seven Local comparisons. Reward transfer changed only the Reward output tensors, with measured KL 0.01185 and mean TV 0.01500. Before the final adaptation segment, the fixture inserted a committed SQLite row beyond the latest checkpoint watermark and verified that resume removed it. Final adaptation left Shop weights unchanged. The small panels kept the incumbent. Tests separately exercise selective promotion, a regressing head and a losing combination, checkpointed head reproducibility, incumbent-anchored Local search, the eight-option limit and the save-on-low-space path.

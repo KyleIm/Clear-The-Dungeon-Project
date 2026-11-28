@@ -231,6 +231,7 @@ def main():
     directory = args.output or ROOT/cfg['output']
     if args.command!='report':
         train(cfg,directory,args.initial,resume=args.command=='resume',stop=args.stop_at)
+        print('Training and evaluation checkpoint saved. Generating the report before exit.', flush=True)
     print(report(directory))
 
 
