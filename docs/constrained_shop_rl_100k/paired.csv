@@ -1,0 +1,64 @@
+step,reference,pairs,farther,tied,shorter,mean_floor_delta
+0,Phase 3B-2 PPO + Random Shop,128,6,7,115,-7.3125
+0,Phase 3A matched Uniform Random,128,63,19,46,0.4921875
+0,Phase 3B-2 PPO + No-edit Shop,128,6,6,116,-9.390625
+5000,Phase 3B-2 PPO + Random Shop,128,10,4,114,-6.546875
+5000,Phase 3A matched Uniform Random,128,85,22,21,1.2578125
+5000,Phase 3B-2 PPO + No-edit Shop,128,10,3,115,-8.625
+10000,Phase 3B-2 PPO + Random Shop,128,38,24,66,-0.5390625
+10000,Phase 3A matched Uniform Random,128,114,2,12,7.265625
+10000,Phase 3B-2 PPO + No-edit Shop,128,32,10,86,-2.6171875
+15000,Phase 3B-2 PPO + Random Shop,128,36,24,68,-0.7890625
+15000,Phase 3A matched Uniform Random,128,114,2,12,7.015625
+15000,Phase 3B-2 PPO + No-edit Shop,128,29,10,89,-2.8671875
+20000,Phase 3B-2 PPO + Random Shop,128,44,17,67,-0.640625
+20000,Phase 3A matched Uniform Random,128,114,3,11,7.1640625
+20000,Phase 3B-2 PPO + No-edit Shop,128,32,13,83,-2.71875
+25000,Phase 3B-2 PPO + Random Shop,128,44,17,67,-0.640625
+25000,Phase 3A matched Uniform Random,128,114,3,11,7.1640625
+25000,Phase 3B-2 PPO + No-edit Shop,128,32,13,83,-2.71875
+30000,Phase 3B-2 PPO + Random Shop,128,40,8,80,-1.71875
+30000,Phase 3A matched Uniform Random,128,109,5,14,6.0859375
+30000,Phase 3B-2 PPO + No-edit Shop,128,30,10,88,-3.796875
+35000,Phase 3B-2 PPO + Random Shop,128,40,8,80,-1.71875
+35000,Phase 3A matched Uniform Random,128,109,5,14,6.0859375
+35000,Phase 3B-2 PPO + No-edit Shop,128,30,10,88,-3.796875
+40000,Phase 3B-2 PPO + Random Shop,128,47,17,64,-0.40625
+40000,Phase 3A matched Uniform Random,128,115,2,11,7.3984375
+40000,Phase 3B-2 PPO + No-edit Shop,128,31,12,85,-2.484375
+45000,Phase 3B-2 PPO + Random Shop,128,47,17,64,-0.40625
+45000,Phase 3A matched Uniform Random,128,115,2,11,7.3984375
+45000,Phase 3B-2 PPO + No-edit Shop,128,31,12,85,-2.484375
+50000,Phase 3B-2 PPO + Random Shop,128,37,15,76,-1.25
+50000,Phase 3A matched Uniform Random,128,109,5,14,6.5546875
+50000,Phase 3B-2 PPO + No-edit Shop,128,30,8,90,-3.328125
+55000,Phase 3B-2 PPO + Random Shop,128,39,12,77,-1.0078125
+55000,Phase 3A matched Uniform Random,128,109,5,14,6.796875
+55000,Phase 3B-2 PPO + No-edit Shop,128,33,7,88,-3.0859375
+60000,Phase 3B-2 PPO + Random Shop,128,40,13,75,-1.125
+60000,Phase 3A matched Uniform Random,128,114,2,12,6.6796875
+60000,Phase 3B-2 PPO + No-edit Shop,128,29,9,90,-3.203125
+65000,Phase 3B-2 PPO + Random Shop,128,40,13,75,-1.140625
+65000,Phase 3A matched Uniform Random,128,114,2,12,6.6640625
+65000,Phase 3B-2 PPO + No-edit Shop,128,29,9,90,-3.21875
+70000,Phase 3B-2 PPO + Random Shop,128,19,12,97,-4.703125
+70000,Phase 3A matched Uniform Random,128,87,14,27,3.1015625
+70000,Phase 3B-2 PPO + No-edit Shop,128,14,10,104,-6.78125
+75000,Phase 3B-2 PPO + Random Shop,128,20,12,96,-4.6796875
+75000,Phase 3A matched Uniform Random,128,88,14,26,3.125
+75000,Phase 3B-2 PPO + No-edit Shop,128,15,10,103,-6.7578125
+80000,Phase 3B-2 PPO + Random Shop,128,17,10,101,-4.9609375
+80000,Phase 3A matched Uniform Random,128,92,13,23,2.84375
+80000,Phase 3B-2 PPO + No-edit Shop,128,12,7,109,-7.0390625
+85000,Phase 3B-2 PPO + Random Shop,128,17,10,101,-4.9609375
+85000,Phase 3A matched Uniform Random,128,92,13,23,2.84375
+85000,Phase 3B-2 PPO + No-edit Shop,128,12,7,109,-7.0390625
+90000,Phase 3B-2 PPO + Random Shop,128,31,14,83,-2.0390625
+90000,Phase 3A matched Uniform Random,128,110,5,13,5.765625
+90000,Phase 3B-2 PPO + No-edit Shop,128,25,9,94,-4.1171875
+95000,Phase 3B-2 PPO + Random Shop,128,31,14,83,-2.0390625
+95000,Phase 3A matched Uniform Random,128,110,5,13,5.765625
+95000,Phase 3B-2 PPO + No-edit Shop,128,25,9,94,-4.1171875
+100000,Phase 3B-2 PPO + Random Shop,128,22,6,100,-2.953125
+100000,Phase 3A matched Uniform Random,128,110,4,14,4.8515625
+100000,Phase 3B-2 PPO + No-edit Shop,128,16,5,107,-5.03125

@@ -1,0 +1,1490 @@
+{
+  "0": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 0,
+      "started": 0,
+      "actions": 0,
+      "rounds": 0,
+      "last_eval": 0,
+      "reference_done": true,
+      "train_seconds": 0.0,
+      "evaluation_seconds": 1.3101422999970964,
+      "wall_seconds": 1.1192135000019334
+    },
+    "profile": {
+      "checkpoint": {
+        "seconds": 0.01911879999533994,
+        "calls": 3
+      },
+      "cpu_simulation": {
+        "seconds": 0.6528907001556945,
+        "calls": 645
+      },
+      "cpu_simulation_total": {
+        "seconds": 2.3451472000815556,
+        "calls": 645
+      },
+      "worker_ipc_sync": {
+        "seconds": 0.23728269988350803,
+        "calls": 645
+      },
+      "worker_round": {
+        "seconds": 0.8901734000392025,
+        "calls": 645
+      }
+    },
+    "resources": {
+      "samples": 3,
+      "process_tree_cpu_percent_mean": 16.295920772404045,
+      "process_tree_rss_mib_peak": 972.62890625,
+      "system_cpu_percent_mean": 27.4,
+      "system_ram_used_mib_peak": 19249.578125,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 0.0,
+      "gpu_memory_used_mib_peak": 120.0
+    },
+    "disk_free": 623649685504,
+    "sqlite_bytes": 766136
+  },
+  "5000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 5000,
+      "started": 5000,
+      "actions": 109810,
+      "rounds": 47,
+      "last_eval": 5000,
+      "reference_done": true,
+      "train_seconds": 16.35587220000889,
+      "evaluation_seconds": 1.6372674000012921,
+      "wall_seconds": 17.92160839999997
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 1.4458685996505665,
+        "calls": 6005
+      },
+      "checkpoint": {
+        "seconds": 0.21860119998746086,
+        "calls": 6
+      },
+      "cpu_simulation": {
+        "seconds": 6.344271499867318,
+        "calls": 6796
+      },
+      "cpu_simulation_total": {
+        "seconds": 23.453690999711398,
+        "calls": 6796
+      },
+      "critic_inference": {
+        "seconds": 0.004029199983051512,
+        "calls": 46
+      },
+      "device_to_host": {
+        "seconds": 0.05193620002683019,
+        "calls": 6098
+      },
+      "host_to_device": {
+        "seconds": 0.2215928997611627,
+        "calls": 6098
+      },
+      "ppo_staging": {
+        "seconds": 0.1441664999583736,
+        "calls": 47
+      },
+      "ppo_update": {
+        "seconds": 3.385703099971579,
+        "calls": 47
+      },
+      "worker_ipc_sync": {
+        "seconds": 1.4788579002124607,
+        "calls": 6796
+      },
+      "worker_round": {
+        "seconds": 7.823129400079779,
+        "calls": 6796
+      }
+    },
+    "resources": {
+      "samples": 20,
+      "process_tree_cpu_percent_mean": 18.842172539213806,
+      "process_tree_rss_mib_peak": 2279.91796875,
+      "system_cpu_percent_mean": 27.778947368421054,
+      "system_ram_used_mib_peak": 20274.9765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 8.2,
+      "gpu_memory_used_mib_peak": 336.0
+    },
+    "disk_free": 623622094848,
+    "sqlite_bytes": 15105664
+  },
+  "10000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 10000,
+      "started": 10000,
+      "actions": 202127,
+      "rounds": 88,
+      "last_eval": 10000,
+      "reference_done": true,
+      "train_seconds": 29.828294900013134,
+      "evaluation_seconds": 2.9101529000035953,
+      "wall_seconds": 32.37489300000016
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 2.864675199787598,
+        "calls": 11155
+      },
+      "checkpoint": {
+        "seconds": 0.8812411999897449,
+        "calls": 10
+      },
+      "cpu_simulation": {
+        "seconds": 13.174208399439522,
+        "calls": 12442
+      },
+      "cpu_simulation_total": {
+        "seconds": 47.730864299446694,
+        "calls": 12442
+      },
+      "critic_inference": {
+        "seconds": 0.004029199983051512,
+        "calls": 46
+      },
+      "device_to_host": {
+        "seconds": 0.09949280028376961,
+        "calls": 11248
+      },
+      "host_to_device": {
+        "seconds": 0.31953859982604627,
+        "calls": 11248
+      },
+      "ppo_staging": {
+        "seconds": 0.1441664999583736,
+        "calls": 47
+      },
+      "ppo_update": {
+        "seconds": 3.385703099971579,
+        "calls": 47
+      },
+      "worker_ipc_sync": {
+        "seconds": 2.7681946007651277,
+        "calls": 12442
+      },
+      "worker_round": {
+        "seconds": 15.94240300020465,
+        "calls": 12442
+      }
+    },
+    "resources": {
+      "samples": 35,
+      "process_tree_cpu_percent_mean": 19.805666900803867,
+      "process_tree_rss_mib_peak": 2311.26953125,
+      "system_cpu_percent_mean": 27.908823529411766,
+      "system_ram_used_mib_peak": 20324.4140625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 4.685714285714286,
+      "gpu_memory_used_mib_peak": 336.0
+    },
+    "disk_free": 623564222464,
+    "sqlite_bytes": 54528944
+  },
+  "15000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 15000,
+      "started": 15000,
+      "actions": 774706,
+      "rounds": 227,
+      "last_eval": 15000,
+      "reference_done": true,
+      "train_seconds": 105.76328290001402,
+      "evaluation_seconds": 4.0870378000036,
+      "wall_seconds": 111.76247549999971
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 9.887107900096453,
+        "calls": 28910
+      },
+      "checkpoint": {
+        "seconds": 2.6005554999937885,
+        "calls": 18
+      },
+      "cpu_simulation": {
+        "seconds": 53.27016749932227,
+        "calls": 30672
+      },
+      "cpu_simulation_total": {
+        "seconds": 161.7189285999848,
+        "calls": 30672
+      },
+      "critic_inference": {
+        "seconds": 0.02383890000055544,
+        "calls": 184
+      },
+      "device_to_host": {
+        "seconds": 0.3524790006777039,
+        "calls": 29280
+      },
+      "host_to_device": {
+        "seconds": 1.3309649992661434,
+        "calls": 29280
+      },
+      "ppo_staging": {
+        "seconds": 0.6929117999752634,
+        "calls": 186
+      },
+      "ppo_update": {
+        "seconds": 14.81665699997393,
+        "calls": 186
+      },
+      "worker_ipc_sync": {
+        "seconds": 8.447556500366773,
+        "calls": 30672
+      },
+      "worker_round": {
+        "seconds": 61.71772399968904,
+        "calls": 30672
+      }
+    },
+    "resources": {
+      "samples": 114,
+      "process_tree_cpu_percent_mean": 19.312764587202985,
+      "process_tree_rss_mib_peak": 2327.40234375,
+      "system_cpu_percent_mean": 27.538053097345134,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 4.368421052631579,
+      "gpu_memory_used_mib_peak": 336.0
+    },
+    "disk_free": 623484411904,
+    "sqlite_bytes": 115785824
+  },
+  "20000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 20000,
+      "started": 20000,
+      "actions": 1174874,
+      "rounds": 368,
+      "last_eval": 20000,
+      "reference_done": true,
+      "train_seconds": 139.22842900006071,
+      "evaluation_seconds": 5.218692900009046,
+      "wall_seconds": 147.9302209000016
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 14.048672999735572,
+        "calls": 46899
+      },
+      "checkpoint": {
+        "seconds": 4.391490699992573,
+        "calls": 26
+      },
+      "cpu_simulation": {
+        "seconds": 72.55287149915966,
+        "calls": 49090
+      },
+      "cpu_simulation_total": {
+        "seconds": 221.35708969964617,
+        "calls": 49090
+      },
+      "critic_inference": {
+        "seconds": 0.02383890000055544,
+        "calls": 184
+      },
+      "device_to_host": {
+        "seconds": 0.4974295011124923,
+        "calls": 47269
+      },
+      "host_to_device": {
+        "seconds": 1.6118122992556891,
+        "calls": 47269
+      },
+      "ppo_staging": {
+        "seconds": 0.6929117999752634,
+        "calls": 186
+      },
+      "ppo_update": {
+        "seconds": 14.81665699997393,
+        "calls": 186
+      },
+      "worker_ipc_sync": {
+        "seconds": 12.000361800397513,
+        "calls": 49090
+      },
+      "worker_round": {
+        "seconds": 84.55323329955718,
+        "calls": 49090
+      }
+    },
+    "resources": {
+      "samples": 150,
+      "process_tree_cpu_percent_mean": 19.541360455693567,
+      "process_tree_rss_mib_peak": 2376.34375,
+      "system_cpu_percent_mean": 27.495973154362417,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.32,
+      "gpu_memory_used_mib_peak": 336.0
+    },
+    "disk_free": 623394754560,
+    "sqlite_bytes": 174956488
+  },
+  "25000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 25000,
+      "started": 25000,
+      "actions": 1687077,
+      "rounds": 493,
+      "last_eval": 25000,
+      "reference_done": true,
+      "train_seconds": 189.92756080005347,
+      "evaluation_seconds": 6.326878000007127,
+      "wall_seconds": 202.0938008000012
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 18.407592199815554,
+        "calls": 62779
+      },
+      "checkpoint": {
+        "seconds": 6.308132399994065,
+        "calls": 33
+      },
+      "cpu_simulation": {
+        "seconds": 99.91118799935066,
+        "calls": 65399
+      },
+      "cpu_simulation_total": {
+        "seconds": 301.3982284006124,
+        "calls": 65399
+      },
+      "critic_inference": {
+        "seconds": 0.035892299936676864,
+        "calls": 308
+      },
+      "device_to_host": {
+        "seconds": 0.648240601120051,
+        "calls": 63398
+      },
+      "host_to_device": {
+        "seconds": 2.33815319887799,
+        "calls": 63398
+      },
+      "ppo_staging": {
+        "seconds": 1.056805499989423,
+        "calls": 311
+      },
+      "ppo_update": {
+        "seconds": 22.2861210999763,
+        "calls": 311
+      },
+      "worker_ipc_sync": {
+        "seconds": 15.837223700502363,
+        "calls": 65399
+      },
+      "worker_round": {
+        "seconds": 115.74841169985302,
+        "calls": 65399
+      }
+    },
+    "resources": {
+      "samples": 203,
+      "process_tree_cpu_percent_mean": 19.48530919801947,
+      "process_tree_rss_mib_peak": 2381.859375,
+      "system_cpu_percent_mean": 27.2980198019802,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.5665024630541873,
+      "gpu_memory_used_mib_peak": 336.0
+    },
+    "disk_free": 623304970240,
+    "sqlite_bytes": 233807816
+  },
+  "30000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 30000,
+      "started": 30000,
+      "actions": 2036174,
+      "rounds": 581,
+      "last_eval": 30000,
+      "reference_done": true,
+      "train_seconds": 218.6382712000559,
+      "evaluation_seconds": 7.383417000004556,
+      "wall_seconds": 233.29376129999582
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 21.41003269967041,
+        "calls": 73953
+      },
+      "checkpoint": {
+        "seconds": 7.9385417999874335,
+        "calls": 39
+      },
+      "cpu_simulation": {
+        "seconds": 116.88547389904124,
+        "calls": 77031
+      },
+      "cpu_simulation_total": {
+        "seconds": 355.81046630075434,
+        "calls": 77031
+      },
+      "critic_inference": {
+        "seconds": 0.035892299936676864,
+        "calls": 308
+      },
+      "device_to_host": {
+        "seconds": 0.7489040011569159,
+        "calls": 74572
+      },
+      "host_to_device": {
+        "seconds": 2.540809998536133,
+        "calls": 74572
+      },
+      "ppo_staging": {
+        "seconds": 1.056805499989423,
+        "calls": 311
+      },
+      "ppo_update": {
+        "seconds": 22.2861210999763,
+        "calls": 311
+      },
+      "worker_ipc_sync": {
+        "seconds": 18.626369300756778,
+        "calls": 77031
+      },
+      "worker_round": {
+        "seconds": 135.51184319979802,
+        "calls": 77031
+      }
+    },
+    "resources": {
+      "samples": 234,
+      "process_tree_cpu_percent_mean": 19.671455143056903,
+      "process_tree_rss_mib_peak": 2424.69921875,
+      "system_cpu_percent_mean": 27.408583690987125,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.0982905982905984,
+      "gpu_memory_used_mib_peak": 336.0
+    },
+    "disk_free": 623214063616,
+    "sqlite_bytes": 289540376
+  },
+  "35000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 35000,
+      "started": 35000,
+      "actions": 2492360,
+      "rounds": 693,
+      "last_eval": 35000,
+      "reference_done": true,
+      "train_seconds": 265.0388745000819,
+      "evaluation_seconds": 8.445202700000664,
+      "wall_seconds": 282.8535641999988
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 25.252693599839404,
+        "calls": 88195
+      },
+      "checkpoint": {
+        "seconds": 9.64639219998935,
+        "calls": 45
+      },
+      "cpu_simulation": {
+        "seconds": 141.88578239896742,
+        "calls": 91731
+      },
+      "cpu_simulation_total": {
+        "seconds": 428.249261602301,
+        "calls": 91731
+      },
+      "critic_inference": {
+        "seconds": 0.056028299892204814,
+        "calls": 419
+      },
+      "device_to_host": {
+        "seconds": 0.8825402005168144,
+        "calls": 89037
+      },
+      "host_to_device": {
+        "seconds": 3.2081489986521774,
+        "calls": 89037
+      },
+      "ppo_staging": {
+        "seconds": 1.3801875000281143,
+        "calls": 423
+      },
+      "ppo_update": {
+        "seconds": 28.936281599933864,
+        "calls": 423
+      },
+      "worker_ipc_sync": {
+        "seconds": 22.073479900485836,
+        "calls": 91731
+      },
+      "worker_round": {
+        "seconds": 163.95926229945326,
+        "calls": 91731
+      }
+    },
+    "resources": {
+      "samples": 283,
+      "process_tree_cpu_percent_mean": 19.576384576762756,
+      "process_tree_rss_mib_peak": 2439.94140625,
+      "system_cpu_percent_mean": 27.134751773049647,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.480565371024735,
+      "gpu_memory_used_mib_peak": 336.0
+    },
+    "disk_free": 623123206144,
+    "sqlite_bytes": 344922392
+  },
+  "40000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 40000,
+      "started": 40000,
+      "actions": 2814748,
+      "rounds": 775,
+      "last_eval": 40000,
+      "reference_done": true,
+      "train_seconds": 292.16410050004924,
+      "evaluation_seconds": 9.73380349999934,
+      "wall_seconds": 312.5898950999981
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 28.121698899703915,
+        "calls": 98677
+      },
+      "checkpoint": {
+        "seconds": 11.351222199984477,
+        "calls": 51
+      },
+      "cpu_simulation": {
+        "seconds": 157.90470269890648,
+        "calls": 102692
+      },
+      "cpu_simulation_total": {
+        "seconds": 479.91871450170584,
+        "calls": 102692
+      },
+      "critic_inference": {
+        "seconds": 0.056028299892204814,
+        "calls": 419
+      },
+      "device_to_host": {
+        "seconds": 0.9765869999755523,
+        "calls": 99519
+      },
+      "host_to_device": {
+        "seconds": 3.397058199159801,
+        "calls": 99519
+      },
+      "ppo_staging": {
+        "seconds": 1.3801875000281143,
+        "calls": 423
+      },
+      "ppo_update": {
+        "seconds": 28.936281599933864,
+        "calls": 423
+      },
+      "worker_ipc_sync": {
+        "seconds": 24.717682400842023,
+        "calls": 102692
+      },
+      "worker_round": {
+        "seconds": 182.6223850997485,
+        "calls": 102692
+      }
+    },
+    "resources": {
+      "samples": 313,
+      "process_tree_cpu_percent_mean": 19.666482311711075,
+      "process_tree_rss_mib_peak": 2439.94140625,
+      "system_cpu_percent_mean": 27.15705128205128,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.146964856230032,
+      "gpu_memory_used_mib_peak": 338.0
+    },
+    "disk_free": 623038775296,
+    "sqlite_bytes": 393320728
+  },
+  "45000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 45000,
+      "started": 45000,
+      "actions": 3357608,
+      "rounds": 908,
+      "last_eval": 45000,
+      "reference_done": true,
+      "train_seconds": 345.83209550005995,
+      "evaluation_seconds": 10.954939100003685,
+      "wall_seconds": 370.0673725000015
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 32.71931459985353,
+        "calls": 115630
+      },
+      "checkpoint": {
+        "seconds": 13.493473999980779,
+        "calls": 58
+      },
+      "cpu_simulation": {
+        "seconds": 187.12037089913792,
+        "calls": 120124
+      },
+      "cpu_simulation_total": {
+        "seconds": 564.5242619010969,
+        "calls": 120124
+      },
+      "critic_inference": {
+        "seconds": 0.06882169987511588,
+        "calls": 551
+      },
+      "device_to_host": {
+        "seconds": 1.1454287004380603,
+        "calls": 116737
+      },
+      "host_to_device": {
+        "seconds": 4.140354099494289,
+        "calls": 116737
+      },
+      "ppo_staging": {
+        "seconds": 1.7641315000364557,
+        "calls": 556
+      },
+      "ppo_update": {
+        "seconds": 36.80083639988152,
+        "calls": 556
+      },
+      "worker_ipc_sync": {
+        "seconds": 28.779519699601224,
+        "calls": 120124
+      },
+      "worker_round": {
+        "seconds": 215.89989059873915,
+        "calls": 120124
+      }
+    },
+    "resources": {
+      "samples": 370,
+      "process_tree_cpu_percent_mean": 19.575885672779613,
+      "process_tree_rss_mib_peak": 2439.94140625,
+      "system_cpu_percent_mean": 27.084281842818427,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.418918918918919,
+      "gpu_memory_used_mib_peak": 338.0
+    },
+    "disk_free": 622939410432,
+    "sqlite_bytes": 456608024
+  },
+  "50000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 50000,
+      "started": 50000,
+      "actions": 3746337,
+      "rounds": 1001,
+      "last_eval": 50000,
+      "reference_done": true,
+      "train_seconds": 376.2623069001056,
+      "evaluation_seconds": 12.029837200003385,
+      "wall_seconds": 403.29987509999773
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 35.89850529957039,
+        "calls": 127408
+      },
+      "checkpoint": {
+        "seconds": 15.280758699969738,
+        "calls": 64
+      },
+      "cpu_simulation": {
+        "seconds": 205.2929335988374,
+        "calls": 132312
+      },
+      "cpu_simulation_total": {
+        "seconds": 622.0750733007299,
+        "calls": 132312
+      },
+      "critic_inference": {
+        "seconds": 0.06882169987511588,
+        "calls": 551
+      },
+      "device_to_host": {
+        "seconds": 1.2510849002428586,
+        "calls": 128515
+      },
+      "host_to_device": {
+        "seconds": 4.352257099075359,
+        "calls": 128515
+      },
+      "ppo_staging": {
+        "seconds": 1.7641315000364557,
+        "calls": 556
+      },
+      "ppo_update": {
+        "seconds": 36.80083639988152,
+        "calls": 556
+      },
+      "worker_ipc_sync": {
+        "seconds": 31.69646200020361,
+        "calls": 132312
+      },
+      "worker_round": {
+        "seconds": 236.98939559904102,
+        "calls": 132312
+      }
+    },
+    "resources": {
+      "samples": 403,
+      "process_tree_cpu_percent_mean": 19.700479762826863,
+      "process_tree_rss_mib_peak": 2442.35546875,
+      "system_cpu_percent_mean": 27.141542288557215,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.138957816377171,
+      "gpu_memory_used_mib_peak": 338.0
+    },
+    "disk_free": 622847582208,
+    "sqlite_bytes": 512080152
+  },
+  "55000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 55000,
+      "started": 55000,
+      "actions": 4246607,
+      "rounds": 1129,
+      "last_eval": 55000,
+      "reference_done": true,
+      "train_seconds": 427.2903615000396,
+      "evaluation_seconds": 13.176789600001939,
+      "wall_seconds": 458.104734200002
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 40.29624999935186,
+        "calls": 143715
+      },
+      "checkpoint": {
+        "seconds": 17.504338999962783,
+        "calls": 72
+      },
+      "cpu_simulation": {
+        "seconds": 232.72131589864148,
+        "calls": 149071
+      },
+      "cpu_simulation_total": {
+        "seconds": 701.7083122017793,
+        "calls": 149071
+      },
+      "critic_inference": {
+        "seconds": 0.08169889984128531,
+        "calls": 678
+      },
+      "device_to_host": {
+        "seconds": 1.4118678008962888,
+        "calls": 145077
+      },
+      "host_to_device": {
+        "seconds": 5.0839509992001695,
+        "calls": 145077
+      },
+      "ppo_staging": {
+        "seconds": 2.1604617000266444,
+        "calls": 684
+      },
+      "ppo_update": {
+        "seconds": 44.2222371998796,
+        "calls": 684
+      },
+      "worker_ipc_sync": {
+        "seconds": 35.575745900088805,
+        "calls": 149071
+      },
+      "worker_round": {
+        "seconds": 268.2970617987303,
+        "calls": 149071
+      }
+    },
+    "resources": {
+      "samples": 457,
+      "process_tree_cpu_percent_mean": 19.617865990565267,
+      "process_tree_rss_mib_peak": 2449.3359375,
+      "system_cpu_percent_mean": 27.007236842105264,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.5667396061269145,
+      "gpu_memory_used_mib_peak": 338.0
+    },
+    "disk_free": 622753144832,
+    "sqlite_bytes": 570542360
+  },
+  "60000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 60000,
+      "started": 60000,
+      "actions": 4588609,
+      "rounds": 1215,
+      "last_eval": 60000,
+      "reference_done": true,
+      "train_seconds": 455.64670990005834,
+      "evaluation_seconds": 14.270568800006004,
+      "wall_seconds": 488.7659637999968
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 43.2388839993655,
+        "calls": 154629
+      },
+      "checkpoint": {
+        "seconds": 18.865793799959647,
+        "calls": 77
+      },
+      "cpu_simulation": {
+        "seconds": 249.50079589959205,
+        "calls": 160404
+      },
+      "cpu_simulation_total": {
+        "seconds": 755.5316196020067,
+        "calls": 160404
+      },
+      "critic_inference": {
+        "seconds": 0.08169889984128531,
+        "calls": 678
+      },
+      "device_to_host": {
+        "seconds": 1.5094396007843898,
+        "calls": 155991
+      },
+      "host_to_device": {
+        "seconds": 5.279775899172819,
+        "calls": 155991
+      },
+      "ppo_staging": {
+        "seconds": 2.1604617000266444,
+        "calls": 684
+      },
+      "ppo_update": {
+        "seconds": 44.2222371998796,
+        "calls": 684
+      },
+      "worker_ipc_sync": {
+        "seconds": 38.25953029906668,
+        "calls": 160404
+      },
+      "worker_round": {
+        "seconds": 287.76032619865873,
+        "calls": 160404
+      }
+    },
+    "resources": {
+      "samples": 487,
+      "process_tree_cpu_percent_mean": 19.68936896414158,
+      "process_tree_rss_mib_peak": 2449.3359375,
+      "system_cpu_percent_mean": 27.01440329218107,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.4250513347022586,
+      "gpu_memory_used_mib_peak": 338.0
+    },
+    "disk_free": 622662008832,
+    "sqlite_bytes": 625613080
+  },
+  "65000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 65000,
+      "started": 65000,
+      "actions": 5105648,
+      "rounds": 1343,
+      "last_eval": 65000,
+      "reference_done": true,
+      "train_seconds": 507.4882984000433,
+      "evaluation_seconds": 15.370174400006363,
+      "wall_seconds": 544.428476299996
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 47.61046019868081,
+        "calls": 170889
+      },
+      "checkpoint": {
+        "seconds": 21.214049899965175,
+        "calls": 84
+      },
+      "cpu_simulation": {
+        "seconds": 277.71314459946007,
+        "calls": 177078
+      },
+      "cpu_simulation_total": {
+        "seconds": 837.1290546032615,
+        "calls": 177078
+      },
+      "critic_inference": {
+        "seconds": 0.09454249982809415,
+        "calls": 805
+      },
+      "device_to_host": {
+        "seconds": 1.6617960005096393,
+        "calls": 172506
+      },
+      "host_to_device": {
+        "seconds": 6.008912498989957,
+        "calls": 172506
+      },
+      "ppo_staging": {
+        "seconds": 2.548064599977806,
+        "calls": 812
+      },
+      "ppo_update": {
+        "seconds": 51.650673899835965,
+        "calls": 812
+      },
+      "worker_ipc_sync": {
+        "seconds": 42.20523929895717,
+        "calls": 177078
+      },
+      "worker_round": {
+        "seconds": 319.91838389841723,
+        "calls": 177078
+      }
+    },
+    "resources": {
+      "samples": 542,
+      "process_tree_cpu_percent_mean": 19.639442746939057,
+      "process_tree_rss_mib_peak": 2449.3359375,
+      "system_cpu_percent_mean": 26.974861367837338,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.6494464944649447,
+      "gpu_memory_used_mib_peak": 338.0
+    },
+    "disk_free": 622567768064,
+    "sqlite_bytes": 684075288
+  },
+  "70000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 70000,
+      "started": 70000,
+      "actions": 5481656,
+      "rounds": 1434,
+      "last_eval": 70000,
+      "reference_done": true,
+      "train_seconds": 537.6691888000641,
+      "evaluation_seconds": 16.132494300007238,
+      "wall_seconds": 577.2164422999995
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 50.71525829847087,
+        "calls": 182500
+      },
+      "checkpoint": {
+        "seconds": 22.936085499968613,
+        "calls": 90
+      },
+      "cpu_simulation": {
+        "seconds": 295.4596227990769,
+        "calls": 189018
+      },
+      "cpu_simulation_total": {
+        "seconds": 893.5154105039983,
+        "calls": 189018
+      },
+      "critic_inference": {
+        "seconds": 0.09454249982809415,
+        "calls": 805
+      },
+      "device_to_host": {
+        "seconds": 1.7662653005681932,
+        "calls": 184117
+      },
+      "host_to_device": {
+        "seconds": 6.216588598952512,
+        "calls": 184117
+      },
+      "ppo_staging": {
+        "seconds": 2.548064599977806,
+        "calls": 812
+      },
+      "ppo_update": {
+        "seconds": 51.650673899835965,
+        "calls": 812
+      },
+      "worker_ipc_sync": {
+        "seconds": 45.11166839922953,
+        "calls": 189018
+      },
+      "worker_round": {
+        "seconds": 340.5712911983064,
+        "calls": 189018
+      }
+    },
+    "resources": {
+      "samples": 575,
+      "process_tree_cpu_percent_mean": 19.689563561816865,
+      "process_tree_rss_mib_peak": 2449.3359375,
+      "system_cpu_percent_mean": 26.982752613240418,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.506086956521739,
+      "gpu_memory_used_mib_peak": 338.0
+    },
+    "disk_free": 622477164544,
+    "sqlite_bytes": 738711832
+  },
+  "75000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 75000,
+      "started": 75000,
+      "actions": 5726881,
+      "rounds": 1520,
+      "last_eval": 75000,
+      "reference_done": true,
+      "train_seconds": 568.6093174001071,
+      "evaluation_seconds": 16.919284700008575,
+      "wall_seconds": 611.0699437000003
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 53.482414798636455,
+        "calls": 193502
+      },
+      "checkpoint": {
+        "seconds": 24.65197619995888,
+        "calls": 96
+      },
+      "cpu_simulation": {
+        "seconds": 310.49361129928,
+        "calls": 200350
+      },
+      "cpu_simulation_total": {
+        "seconds": 938.6341341040679,
+        "calls": 200350
+      },
+      "critic_inference": {
+        "seconds": 0.10215329981292598,
+        "calls": 890
+      },
+      "device_to_host": {
+        "seconds": 1.8642139998119092,
+        "calls": 195290
+      },
+      "host_to_device": {
+        "seconds": 6.6674658988413285,
+        "calls": 195290
+      },
+      "ppo_staging": {
+        "seconds": 2.771678300014173,
+        "calls": 898
+      },
+      "ppo_update": {
+        "seconds": 56.02632449984958,
+        "calls": 898
+      },
+      "worker_ipc_sync": {
+        "seconds": 47.53464129928034,
+        "calls": 200350
+      },
+      "worker_round": {
+        "seconds": 358.02825259856036,
+        "calls": 200350
+      }
+    },
+    "resources": {
+      "samples": 608,
+      "process_tree_cpu_percent_mean": 19.63655306486577,
+      "process_tree_rss_mib_peak": 2449.3359375,
+      "system_cpu_percent_mean": 26.92504118616145,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.5773026315789473,
+      "gpu_memory_used_mib_peak": 338.0
+    },
+    "disk_free": 622401609728,
+    "sqlite_bytes": 782579992
+  },
+  "80000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 80000,
+      "started": 80000,
+      "actions": 5911040,
+      "rounds": 1577,
+      "last_eval": 80000,
+      "reference_done": true,
+      "train_seconds": 588.0247655001076,
+      "evaluation_seconds": 17.49695130001055,
+      "wall_seconds": 632.2369867000016
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 55.46707189897279,
+        "calls": 200771
+      },
+      "checkpoint": {
+        "seconds": 25.837938899967412,
+        "calls": 100
+      },
+      "cpu_simulation": {
+        "seconds": 320.7411405997482,
+        "calls": 207899
+      },
+      "cpu_simulation_total": {
+        "seconds": 973.1886170037615,
+        "calls": 207899
+      },
+      "critic_inference": {
+        "seconds": 0.10215329981292598,
+        "calls": 890
+      },
+      "device_to_host": {
+        "seconds": 1.9299098999690614,
+        "calls": 202559
+      },
+      "host_to_device": {
+        "seconds": 6.7996668986888835,
+        "calls": 202559
+      },
+      "ppo_staging": {
+        "seconds": 2.771678300014173,
+        "calls": 898
+      },
+      "ppo_update": {
+        "seconds": 56.02632449984958,
+        "calls": 898
+      },
+      "worker_ipc_sync": {
+        "seconds": 49.398038298939355,
+        "calls": 207899
+      },
+      "worker_round": {
+        "seconds": 370.13917889868753,
+        "calls": 207899
+      }
+    },
+    "resources": {
+      "samples": 629,
+      "process_tree_cpu_percent_mean": 19.649664628740425,
+      "process_tree_rss_mib_peak": 2449.3359375,
+      "system_cpu_percent_mean": 26.938535031847135,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.4578696343402227,
+      "gpu_memory_used_mib_peak": 338.0
+    },
+    "disk_free": 622322946048,
+    "sqlite_bytes": 825375000
+  },
+  "85000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 85000,
+      "started": 85000,
+      "actions": 6080827,
+      "rounds": 1635,
+      "last_eval": 85000,
+      "reference_done": true,
+      "train_seconds": 613.6217426001094,
+      "evaluation_seconds": 18.23097500001313,
+      "wall_seconds": 660.1502817
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 57.67837359903206,
+        "calls": 208082
+      },
+      "checkpoint": {
+        "seconds": 27.29530489996978,
+        "calls": 105
+      },
+      "cpu_simulation": {
+        "seconds": 332.35527419979917,
+        "calls": 215490
+      },
+      "cpu_simulation_total": {
+        "seconds": 1011.5155941038684,
+        "calls": 215490
+      },
+      "critic_inference": {
+        "seconds": 0.10821269985899562,
+        "calls": 947
+      },
+      "device_to_host": {
+        "seconds": 2.0061246000041137,
+        "calls": 209985
+      },
+      "host_to_device": {
+        "seconds": 7.155018398931134,
+        "calls": 209985
+      },
+      "ppo_staging": {
+        "seconds": 2.953831100036041,
+        "calls": 956
+      },
+      "ppo_update": {
+        "seconds": 59.63459039985173,
+        "calls": 956
+      },
+      "worker_ipc_sync": {
+        "seconds": 51.31386999862298,
+        "calls": 215490
+      },
+      "worker_round": {
+        "seconds": 383.66914419842215,
+        "calls": 215490
+      }
+    },
+    "resources": {
+      "samples": 657,
+      "process_tree_cpu_percent_mean": 19.62816134844299,
+      "process_tree_rss_mib_peak": 2449.3359375,
+      "system_cpu_percent_mean": 26.960060975609757,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.3987823439878233,
+      "gpu_memory_used_mib_peak": 338.0
+    },
+    "disk_free": 622238187520,
+    "sqlite_bytes": 873998616
+  },
+  "90000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 90000,
+      "started": 90000,
+      "actions": 6231753,
+      "rounds": 1687,
+      "last_eval": 90000,
+      "reference_done": true,
+      "train_seconds": 633.8607072000814,
+      "evaluation_seconds": 19.39542940001411,
+      "wall_seconds": 682.2785999999978
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 59.830317598920374,
+        "calls": 214717
+      },
+      "checkpoint": {
+        "seconds": 28.70325709997269,
+        "calls": 109
+      },
+      "cpu_simulation": {
+        "seconds": 342.83129169961467,
+        "calls": 222491
+      },
+      "cpu_simulation_total": {
+        "seconds": 1048.3600098040188,
+        "calls": 222491
+      },
+      "critic_inference": {
+        "seconds": 0.10821269985899562,
+        "calls": 947
+      },
+      "device_to_host": {
+        "seconds": 2.0763546999223763,
+        "calls": 216620
+      },
+      "host_to_device": {
+        "seconds": 7.298128098809684,
+        "calls": 216620
+      },
+      "ppo_staging": {
+        "seconds": 2.953831100036041,
+        "calls": 956
+      },
+      "ppo_update": {
+        "seconds": 59.63459039985173,
+        "calls": 956
+      },
+      "worker_ipc_sync": {
+        "seconds": 53.188594198851206,
+        "calls": 222491
+      },
+      "worker_round": {
+        "seconds": 396.0198858984659,
+        "calls": 222491
+      }
+    },
+    "resources": {
+      "samples": 679,
+      "process_tree_cpu_percent_mean": 19.65618255817434,
+      "process_tree_rss_mib_peak": 2449.3359375,
+      "system_cpu_percent_mean": 26.995722713864307,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.334315169366716,
+      "gpu_memory_used_mib_peak": 338.0
+    },
+    "disk_free": 622154137600,
+    "sqlite_bytes": 922102040
+  },
+  "95000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 95000,
+      "started": 95000,
+      "actions": 6612694,
+      "rounds": 1791,
+      "last_eval": 95000,
+      "reference_done": true,
+      "train_seconds": 681.409517900116,
+      "evaluation_seconds": 20.288362400016922,
+      "wall_seconds": 733.3236793999968
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 63.95741209910193,
+        "calls": 228004
+      },
+      "checkpoint": {
+        "seconds": 30.56935929996689,
+        "calls": 115
+      },
+      "cpu_simulation": {
+        "seconds": 367.22079569927155,
+        "calls": 236144
+      },
+      "cpu_simulation_total": {
+        "seconds": 1120.664914903573,
+        "calls": 236144
+      },
+      "critic_inference": {
+        "seconds": 0.11972239986789646,
+        "calls": 1050
+      },
+      "device_to_host": {
+        "seconds": 2.218725800223183,
+        "calls": 230114
+      },
+      "host_to_device": {
+        "seconds": 7.946637798951997,
+        "calls": 230114
+      },
+      "ppo_staging": {
+        "seconds": 3.3154611000354635,
+        "calls": 1060
+      },
+      "ppo_update": {
+        "seconds": 66.75734709985409,
+        "calls": 1060
+      },
+      "worker_ipc_sync": {
+        "seconds": 56.73527759844728,
+        "calls": 236144
+      },
+      "worker_round": {
+        "seconds": 423.95607329771883,
+        "calls": 236144
+      }
+    },
+    "resources": {
+      "samples": 729,
+      "process_tree_cpu_percent_mean": 19.634677399584096,
+      "process_tree_rss_mib_peak": 2449.3359375,
+      "system_cpu_percent_mean": 27.041346153846153,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.4718792866941017,
+      "gpu_memory_used_mib_peak": 338.0
+    },
+    "disk_free": 622060113920,
+    "sqlite_bytes": 979970328
+  },
+  "100000": {
+    "kind": "boundary",
+    "state": {
+      "episodes": 100000,
+      "started": 100000,
+      "actions": 6932631,
+      "rounds": 1916,
+      "last_eval": 100000,
+      "reference_done": true,
+      "train_seconds": 711.4582007001009,
+      "evaluation_seconds": 21.038926900015213,
+      "wall_seconds": 766.0466978999975
+    },
+    "profile": {
+      "actor_critic_inference": {
+        "seconds": 67.75835829949938,
+        "calls": 243915
+      },
+      "checkpoint": {
+        "seconds": 32.514817699964624,
+        "calls": 122
+      },
+      "cpu_simulation": {
+        "seconds": 383.76159389955865,
+        "calls": 252334
+      },
+      "cpu_simulation_total": {
+        "seconds": 1173.518316203772,
+        "calls": 252334
+      },
+      "critic_inference": {
+        "seconds": 0.11972239986789646,
+        "calls": 1050
+      },
+      "device_to_host": {
+        "seconds": 2.347231300387648,
+        "calls": 246025
+      },
+      "host_to_device": {
+        "seconds": 8.196791498812672,
+        "calls": 246025
+      },
+      "ppo_staging": {
+        "seconds": 3.3154611000354635,
+        "calls": 1060
+      },
+      "ppo_update": {
+        "seconds": 66.75734709985409,
+        "calls": 1060
+      },
+      "worker_ipc_sync": {
+        "seconds": 59.90769379812264,
+        "calls": 252334
+      },
+      "worker_round": {
+        "seconds": 443.6692876976813,
+        "calls": 252334
+      }
+    },
+    "resources": {
+      "samples": 762,
+      "process_tree_cpu_percent_mean": 19.648833727806032,
+      "process_tree_rss_mib_peak": 2449.3359375,
+      "system_cpu_percent_mean": 27.065965834428383,
+      "system_ram_used_mib_peak": 20708.765625,
+      "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "gpu_util_percent_mean": 3.3215223097112863,
+      "gpu_memory_used_mib_peak": 338.0
+    },
+    "disk_free": 621970075648,
+    "sqlite_bytes": 1034160408
+  }
+}

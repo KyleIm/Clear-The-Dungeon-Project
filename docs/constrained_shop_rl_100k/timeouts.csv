@@ -1,0 +1,6 @@
+split,step,floor,phase,monster,reason,count
+train,20000,13,combat,Mimic,action_limit_with_repeated_snapshot,1
+train,55000,15,combat,Mimic,action_limit_with_repeated_snapshot,1
+train,75000,9,combat,Mimic,action_limit_with_repeated_snapshot,1
+train,100000,8,combat,Mimic,action_limit_with_repeated_snapshot,1
+train,100000,9,combat,Mimic,action_limit_with_repeated_snapshot,1
