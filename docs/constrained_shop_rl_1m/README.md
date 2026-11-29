@@ -91,3 +91,5 @@ The final panel supplied 42 recorded shop exits: 32 at floor 10, nine at floor 2
 ## Conclusion
 
 The final hybrid policy outperformed uniform random on the shared panel. Both Phase 3B-2 policies retained higher mean floor reach. Every recorded equipped slot had a positive use count and met the minimum mana requirement, while the aggregate policy still made less consistent early progress. The isolated training and mid-run clears demonstrate completion paths inside the simulator. They do not establish a stable clear rate for the final checkpoint. Raw training data and checkpoints are stored locally. [Read-only analysis and reproduction](../final_analysis/README.md)
+
+[Six floor-100 episodes and the reconstructed Dragon fight](../phase3c_dragon_cases.md)
