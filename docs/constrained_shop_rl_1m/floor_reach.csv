@@ -1,0 +1,401 @@
+policy,floor,probability
+Uniform random,1,1.0
+Uniform random,2,0.9765625
+Uniform random,3,0.6953125
+Uniform random,4,0.3515625
+Uniform random,5,0.203125
+Uniform random,6,0.1171875
+Uniform random,7,0.09375
+Uniform random,8,0.03125
+Uniform random,9,0.0078125
+Uniform random,10,0.0078125
+Uniform random,11,0.0078125
+Uniform random,12,0.0078125
+Uniform random,13,0.0078125
+Uniform random,14,0.0
+Uniform random,15,0.0
+Uniform random,16,0.0
+Uniform random,17,0.0
+Uniform random,18,0.0
+Uniform random,19,0.0
+Uniform random,20,0.0
+Uniform random,21,0.0
+Uniform random,22,0.0
+Uniform random,23,0.0
+Uniform random,24,0.0
+Uniform random,25,0.0
+Uniform random,26,0.0
+Uniform random,27,0.0
+Uniform random,28,0.0
+Uniform random,29,0.0
+Uniform random,30,0.0
+Uniform random,31,0.0
+Uniform random,32,0.0
+Uniform random,33,0.0
+Uniform random,34,0.0
+Uniform random,35,0.0
+Uniform random,36,0.0
+Uniform random,37,0.0
+Uniform random,38,0.0
+Uniform random,39,0.0
+Uniform random,40,0.0
+Uniform random,41,0.0
+Uniform random,42,0.0
+Uniform random,43,0.0
+Uniform random,44,0.0
+Uniform random,45,0.0
+Uniform random,46,0.0
+Uniform random,47,0.0
+Uniform random,48,0.0
+Uniform random,49,0.0
+Uniform random,50,0.0
+Uniform random,51,0.0
+Uniform random,52,0.0
+Uniform random,53,0.0
+Uniform random,54,0.0
+Uniform random,55,0.0
+Uniform random,56,0.0
+Uniform random,57,0.0
+Uniform random,58,0.0
+Uniform random,59,0.0
+Uniform random,60,0.0
+Uniform random,61,0.0
+Uniform random,62,0.0
+Uniform random,63,0.0
+Uniform random,64,0.0
+Uniform random,65,0.0
+Uniform random,66,0.0
+Uniform random,67,0.0
+Uniform random,68,0.0
+Uniform random,69,0.0
+Uniform random,70,0.0
+Uniform random,71,0.0
+Uniform random,72,0.0
+Uniform random,73,0.0
+Uniform random,74,0.0
+Uniform random,75,0.0
+Uniform random,76,0.0
+Uniform random,77,0.0
+Uniform random,78,0.0
+Uniform random,79,0.0
+Uniform random,80,0.0
+Uniform random,81,0.0
+Uniform random,82,0.0
+Uniform random,83,0.0
+Uniform random,84,0.0
+Uniform random,85,0.0
+Uniform random,86,0.0
+Uniform random,87,0.0
+Uniform random,88,0.0
+Uniform random,89,0.0
+Uniform random,90,0.0
+Uniform random,91,0.0
+Uniform random,92,0.0
+Uniform random,93,0.0
+Uniform random,94,0.0
+Uniform random,95,0.0
+Uniform random,96,0.0
+Uniform random,97,0.0
+Uniform random,98,0.0
+Uniform random,99,0.0
+Uniform random,100,0.0
+PPO + random shop,1,1.0
+PPO + random shop,2,1.0
+PPO + random shop,3,0.9609375
+PPO + random shop,4,0.9296875
+PPO + random shop,5,0.90625
+PPO + random shop,6,0.875
+PPO + random shop,7,0.859375
+PPO + random shop,8,0.8515625
+PPO + random shop,9,0.8515625
+PPO + random shop,10,0.8203125
+PPO + random shop,11,0.7734375
+PPO + random shop,12,0.421875
+PPO + random shop,13,0.3359375
+PPO + random shop,14,0.21875
+PPO + random shop,15,0.171875
+PPO + random shop,16,0.109375
+PPO + random shop,17,0.09375
+PPO + random shop,18,0.0546875
+PPO + random shop,19,0.0390625
+PPO + random shop,20,0.0234375
+PPO + random shop,21,0.0078125
+PPO + random shop,22,0.0078125
+PPO + random shop,23,0.0
+PPO + random shop,24,0.0
+PPO + random shop,25,0.0
+PPO + random shop,26,0.0
+PPO + random shop,27,0.0
+PPO + random shop,28,0.0
+PPO + random shop,29,0.0
+PPO + random shop,30,0.0
+PPO + random shop,31,0.0
+PPO + random shop,32,0.0
+PPO + random shop,33,0.0
+PPO + random shop,34,0.0
+PPO + random shop,35,0.0
+PPO + random shop,36,0.0
+PPO + random shop,37,0.0
+PPO + random shop,38,0.0
+PPO + random shop,39,0.0
+PPO + random shop,40,0.0
+PPO + random shop,41,0.0
+PPO + random shop,42,0.0
+PPO + random shop,43,0.0
+PPO + random shop,44,0.0
+PPO + random shop,45,0.0
+PPO + random shop,46,0.0
+PPO + random shop,47,0.0
+PPO + random shop,48,0.0
+PPO + random shop,49,0.0
+PPO + random shop,50,0.0
+PPO + random shop,51,0.0
+PPO + random shop,52,0.0
+PPO + random shop,53,0.0
+PPO + random shop,54,0.0
+PPO + random shop,55,0.0
+PPO + random shop,56,0.0
+PPO + random shop,57,0.0
+PPO + random shop,58,0.0
+PPO + random shop,59,0.0
+PPO + random shop,60,0.0
+PPO + random shop,61,0.0
+PPO + random shop,62,0.0
+PPO + random shop,63,0.0
+PPO + random shop,64,0.0
+PPO + random shop,65,0.0
+PPO + random shop,66,0.0
+PPO + random shop,67,0.0
+PPO + random shop,68,0.0
+PPO + random shop,69,0.0
+PPO + random shop,70,0.0
+PPO + random shop,71,0.0
+PPO + random shop,72,0.0
+PPO + random shop,73,0.0
+PPO + random shop,74,0.0
+PPO + random shop,75,0.0
+PPO + random shop,76,0.0
+PPO + random shop,77,0.0
+PPO + random shop,78,0.0
+PPO + random shop,79,0.0
+PPO + random shop,80,0.0
+PPO + random shop,81,0.0
+PPO + random shop,82,0.0
+PPO + random shop,83,0.0
+PPO + random shop,84,0.0
+PPO + random shop,85,0.0
+PPO + random shop,86,0.0
+PPO + random shop,87,0.0
+PPO + random shop,88,0.0
+PPO + random shop,89,0.0
+PPO + random shop,90,0.0
+PPO + random shop,91,0.0
+PPO + random shop,92,0.0
+PPO + random shop,93,0.0
+PPO + random shop,94,0.0
+PPO + random shop,95,0.0
+PPO + random shop,96,0.0
+PPO + random shop,97,0.0
+PPO + random shop,98,0.0
+PPO + random shop,99,0.0
+PPO + random shop,100,0.0
+PPO + no-edit shop,1,1.0
+PPO + no-edit shop,2,1.0
+PPO + no-edit shop,3,0.9609375
+PPO + no-edit shop,4,0.9296875
+PPO + no-edit shop,5,0.90625
+PPO + no-edit shop,6,0.875
+PPO + no-edit shop,7,0.859375
+PPO + no-edit shop,8,0.8515625
+PPO + no-edit shop,9,0.8515625
+PPO + no-edit shop,10,0.8203125
+PPO + no-edit shop,11,0.7734375
+PPO + no-edit shop,12,0.7734375
+PPO + no-edit shop,13,0.6328125
+PPO + no-edit shop,14,0.5390625
+PPO + no-edit shop,15,0.453125
+PPO + no-edit shop,16,0.328125
+PPO + no-edit shop,17,0.2890625
+PPO + no-edit shop,18,0.171875
+PPO + no-edit shop,19,0.1328125
+PPO + no-edit shop,20,0.1015625
+PPO + no-edit shop,21,0.03125
+PPO + no-edit shop,22,0.03125
+PPO + no-edit shop,23,0.0234375
+PPO + no-edit shop,24,0.0234375
+PPO + no-edit shop,25,0.0078125
+PPO + no-edit shop,26,0.0078125
+PPO + no-edit shop,27,0.0078125
+PPO + no-edit shop,28,0.0078125
+PPO + no-edit shop,29,0.0
+PPO + no-edit shop,30,0.0
+PPO + no-edit shop,31,0.0
+PPO + no-edit shop,32,0.0
+PPO + no-edit shop,33,0.0
+PPO + no-edit shop,34,0.0
+PPO + no-edit shop,35,0.0
+PPO + no-edit shop,36,0.0
+PPO + no-edit shop,37,0.0
+PPO + no-edit shop,38,0.0
+PPO + no-edit shop,39,0.0
+PPO + no-edit shop,40,0.0
+PPO + no-edit shop,41,0.0
+PPO + no-edit shop,42,0.0
+PPO + no-edit shop,43,0.0
+PPO + no-edit shop,44,0.0
+PPO + no-edit shop,45,0.0
+PPO + no-edit shop,46,0.0
+PPO + no-edit shop,47,0.0
+PPO + no-edit shop,48,0.0
+PPO + no-edit shop,49,0.0
+PPO + no-edit shop,50,0.0
+PPO + no-edit shop,51,0.0
+PPO + no-edit shop,52,0.0
+PPO + no-edit shop,53,0.0
+PPO + no-edit shop,54,0.0
+PPO + no-edit shop,55,0.0
+PPO + no-edit shop,56,0.0
+PPO + no-edit shop,57,0.0
+PPO + no-edit shop,58,0.0
+PPO + no-edit shop,59,0.0
+PPO + no-edit shop,60,0.0
+PPO + no-edit shop,61,0.0
+PPO + no-edit shop,62,0.0
+PPO + no-edit shop,63,0.0
+PPO + no-edit shop,64,0.0
+PPO + no-edit shop,65,0.0
+PPO + no-edit shop,66,0.0
+PPO + no-edit shop,67,0.0
+PPO + no-edit shop,68,0.0
+PPO + no-edit shop,69,0.0
+PPO + no-edit shop,70,0.0
+PPO + no-edit shop,71,0.0
+PPO + no-edit shop,72,0.0
+PPO + no-edit shop,73,0.0
+PPO + no-edit shop,74,0.0
+PPO + no-edit shop,75,0.0
+PPO + no-edit shop,76,0.0
+PPO + no-edit shop,77,0.0
+PPO + no-edit shop,78,0.0
+PPO + no-edit shop,79,0.0
+PPO + no-edit shop,80,0.0
+PPO + no-edit shop,81,0.0
+PPO + no-edit shop,82,0.0
+PPO + no-edit shop,83,0.0
+PPO + no-edit shop,84,0.0
+PPO + no-edit shop,85,0.0
+PPO + no-edit shop,86,0.0
+PPO + no-edit shop,87,0.0
+PPO + no-edit shop,88,0.0
+PPO + no-edit shop,89,0.0
+PPO + no-edit shop,90,0.0
+PPO + no-edit shop,91,0.0
+PPO + no-edit shop,92,0.0
+PPO + no-edit shop,93,0.0
+PPO + no-edit shop,94,0.0
+PPO + no-edit shop,95,0.0
+PPO + no-edit shop,96,0.0
+PPO + no-edit shop,97,0.0
+PPO + no-edit shop,98,0.0
+PPO + no-edit shop,99,0.0
+PPO + no-edit shop,100,0.0
+Hybrid PPO + constrained Q,1,1.0
+Hybrid PPO + constrained Q,2,1.0
+Hybrid PPO + constrained Q,3,0.9296875
+Hybrid PPO + constrained Q,4,0.8984375
+Hybrid PPO + constrained Q,5,0.875
+Hybrid PPO + constrained Q,6,0.8359375
+Hybrid PPO + constrained Q,7,0.7578125
+Hybrid PPO + constrained Q,8,0.640625
+Hybrid PPO + constrained Q,9,0.59375
+Hybrid PPO + constrained Q,10,0.5
+Hybrid PPO + constrained Q,11,0.25
+Hybrid PPO + constrained Q,12,0.21875
+Hybrid PPO + constrained Q,13,0.1640625
+Hybrid PPO + constrained Q,14,0.1328125
+Hybrid PPO + constrained Q,15,0.1328125
+Hybrid PPO + constrained Q,16,0.1171875
+Hybrid PPO + constrained Q,17,0.109375
+Hybrid PPO + constrained Q,18,0.0859375
+Hybrid PPO + constrained Q,19,0.0859375
+Hybrid PPO + constrained Q,20,0.078125
+Hybrid PPO + constrained Q,21,0.0703125
+Hybrid PPO + constrained Q,22,0.0625
+Hybrid PPO + constrained Q,23,0.046875
+Hybrid PPO + constrained Q,24,0.0234375
+Hybrid PPO + constrained Q,25,0.015625
+Hybrid PPO + constrained Q,26,0.015625
+Hybrid PPO + constrained Q,27,0.0078125
+Hybrid PPO + constrained Q,28,0.0078125
+Hybrid PPO + constrained Q,29,0.0078125
+Hybrid PPO + constrained Q,30,0.0078125
+Hybrid PPO + constrained Q,31,0.0078125
+Hybrid PPO + constrained Q,32,0.0078125
+Hybrid PPO + constrained Q,33,0.0
+Hybrid PPO + constrained Q,34,0.0
+Hybrid PPO + constrained Q,35,0.0
+Hybrid PPO + constrained Q,36,0.0
+Hybrid PPO + constrained Q,37,0.0
+Hybrid PPO + constrained Q,38,0.0
+Hybrid PPO + constrained Q,39,0.0
+Hybrid PPO + constrained Q,40,0.0
+Hybrid PPO + constrained Q,41,0.0
+Hybrid PPO + constrained Q,42,0.0
+Hybrid PPO + constrained Q,43,0.0
+Hybrid PPO + constrained Q,44,0.0
+Hybrid PPO + constrained Q,45,0.0
+Hybrid PPO + constrained Q,46,0.0
+Hybrid PPO + constrained Q,47,0.0
+Hybrid PPO + constrained Q,48,0.0
+Hybrid PPO + constrained Q,49,0.0
+Hybrid PPO + constrained Q,50,0.0
+Hybrid PPO + constrained Q,51,0.0
+Hybrid PPO + constrained Q,52,0.0
+Hybrid PPO + constrained Q,53,0.0
+Hybrid PPO + constrained Q,54,0.0
+Hybrid PPO + constrained Q,55,0.0
+Hybrid PPO + constrained Q,56,0.0
+Hybrid PPO + constrained Q,57,0.0
+Hybrid PPO + constrained Q,58,0.0
+Hybrid PPO + constrained Q,59,0.0
+Hybrid PPO + constrained Q,60,0.0
+Hybrid PPO + constrained Q,61,0.0
+Hybrid PPO + constrained Q,62,0.0
+Hybrid PPO + constrained Q,63,0.0
+Hybrid PPO + constrained Q,64,0.0
+Hybrid PPO + constrained Q,65,0.0
+Hybrid PPO + constrained Q,66,0.0
+Hybrid PPO + constrained Q,67,0.0
+Hybrid PPO + constrained Q,68,0.0
+Hybrid PPO + constrained Q,69,0.0
+Hybrid PPO + constrained Q,70,0.0
+Hybrid PPO + constrained Q,71,0.0
+Hybrid PPO + constrained Q,72,0.0
+Hybrid PPO + constrained Q,73,0.0
+Hybrid PPO + constrained Q,74,0.0
+Hybrid PPO + constrained Q,75,0.0
+Hybrid PPO + constrained Q,76,0.0
+Hybrid PPO + constrained Q,77,0.0
+Hybrid PPO + constrained Q,78,0.0
+Hybrid PPO + constrained Q,79,0.0
+Hybrid PPO + constrained Q,80,0.0
+Hybrid PPO + constrained Q,81,0.0
+Hybrid PPO + constrained Q,82,0.0
+Hybrid PPO + constrained Q,83,0.0
+Hybrid PPO + constrained Q,84,0.0
+Hybrid PPO + constrained Q,85,0.0
+Hybrid PPO + constrained Q,86,0.0
+Hybrid PPO + constrained Q,87,0.0
+Hybrid PPO + constrained Q,88,0.0
+Hybrid PPO + constrained Q,89,0.0
+Hybrid PPO + constrained Q,90,0.0
+Hybrid PPO + constrained Q,91,0.0
+Hybrid PPO + constrained Q,92,0.0
+Hybrid PPO + constrained Q,93,0.0
+Hybrid PPO + constrained Q,94,0.0
+Hybrid PPO + constrained Q,95,0.0
+Hybrid PPO + constrained Q,96,0.0
+Hybrid PPO + constrained Q,97,0.0
+Hybrid PPO + constrained Q,98,0.0
+Hybrid PPO + constrained Q,99,0.0
+Hybrid PPO + constrained Q,100,0.0

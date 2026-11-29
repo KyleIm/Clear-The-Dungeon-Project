@@ -1,6 +1,6 @@
 # Final analysis protocol
 
-**Phase 3C million-episode results are pending.** This protocol and its tooling are ready for completed local data. The preliminary Phase 3C cohort is excluded from final performance claims.
+The million-episode Phase 3C run is complete. This protocol documents the analysis used for the published fixed-panel results. The preliminary Phase 3C cohort is excluded from final performance claims. [Final results and figures](../constrained_shop_rl_1m/README.md)
 
 ## Run the analysis
 

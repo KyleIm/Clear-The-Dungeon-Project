@@ -1,0 +1,175 @@
+shop_floor,skill,learned,equipped,p_equipped_given_learned
+10,acceleration,12,0,0.0
+10,acid stone,5,0,0.0
+10,afterimage,12,7,0.5833333333333334
+10,blessed horn,7,5,0.7142857142857143
+10,blindfist,1,1,1.0
+10,blood leech,2,1,0.5
+10,bonemerang,1,0,0.0
+10,bullseye,2,1,0.5
+10,counter,11,0,0.0
+10,curse,10,5,0.5
+10,defend,17,9,0.5294117647058824
+10,despair,7,5,0.7142857142857143
+10,dinolize,3,2,0.6666666666666666
+10,discharge,2,0,0.0
+10,distraction,5,3,0.6
+10,double strike,12,1,0.08333333333333333
+10,drain,9,5,0.5555555555555556
+10,elemental orb,10,4,0.4
+10,fast claw,11,0,0.0
+10,fireball,1,0,0.0
+10,firebird,1,0,0.0
+10,flash beak,1,0,0.0
+10,flesh explosion,8,0,0.0
+10,fog,2,1,0.5
+10,fracture,5,2,0.4
+10,gold rush,1,0,0.0
+10,heal,2,0,0.0
+10,heart of lion,3,0,0.0
+10,hybrid attack,1,0,0.0
+10,icebolt,1,0,0.0
+10,immune,2,1,0.5
+10,jiujitsu,7,2,0.2857142857142857
+10,judgement,1,1,1.0
+10,kiss,11,6,0.5454545454545454
+10,magic arrow,7,3,0.42857142857142855
+10,magician hat,1,1,1.0
+10,meditation,11,3,0.2727272727272727
+10,mimic,1,1,1.0
+10,molt,5,0,0.0
+10,paralyze,6,2,0.3333333333333333
+10,pierce,19,2,0.10526315789473684
+10,plague,9,5,0.5555555555555556
+10,poison tail,5,1,0.2
+10,power up,13,0,0.0
+10,pumpkin seed,1,0,0.0
+10,rage,1,0,0.0
+10,recoilless,5,5,1.0
+10,recovery,9,4,0.4444444444444444
+10,regenerate,1,1,1.0
+10,release,3,1,0.3333333333333333
+10,revive,2,0,0.0
+10,rigid,2,1,0.5
+10,sap screw,2,0,0.0
+10,shadowstar,1,0,0.0
+10,shooting star,11,0,0.0
+10,sing,3,0,0.0
+10,skull dagger,26,7,0.2692307692307692
+10,soul strike,12,7,0.5833333333333334
+10,spider web,1,0,0.0
+10,sticky,12,0,0.0
+10,stinger,2,1,0.5
+10,terror,9,0,0.0
+10,thunder,19,6,0.3157894736842105
+10,tie up,1,0,0.0
+10,tiger claw,2,0,0.0
+10,tornado,1,1,1.0
+10,typereverse,3,1,0.3333333333333333
+10,undead missile,1,0,0.0
+10,veilguard,1,0,0.0
+10,weakness,9,3,0.3333333333333333
+10,whisker needle,5,4,0.8
+10,will of wisp,1,0,0.0
+10,wolf fang,26,6,0.23076923076923078
+20,acceleration,6,0,0.0
+20,acid stone,2,0,0.0
+20,afterimage,6,0,0.0
+20,aim,1,0,0.0
+20,blessed horn,4,0,0.0
+20,blood leech,3,0,0.0
+20,bonemerang,1,1,1.0
+20,bullseye,1,0,0.0
+20,counter,5,0,0.0
+20,curse,2,0,0.0
+20,defend,7,4,0.5714285714285714
+20,despair,3,2,0.6666666666666666
+20,discharge,3,0,0.0
+20,distraction,2,2,1.0
+20,double strike,6,0,0.0
+20,drain,5,2,0.4
+20,earth castle,1,0,0.0
+20,elemental orb,4,0,0.0
+20,fast claw,2,0,0.0
+20,fireball,1,0,0.0
+20,firebird,1,0,0.0
+20,flame wheel,2,0,0.0
+20,flash beak,1,0,0.0
+20,flesh explosion,2,0,0.0
+20,fog,1,1,1.0
+20,fracture,3,0,0.0
+20,gold rush,1,0,0.0
+20,heal,3,0,0.0
+20,heart of lion,1,0,0.0
+20,hybrid attack,2,1,0.5
+20,icebolt,1,0,0.0
+20,immune,2,0,0.0
+20,jiujitsu,2,0,0.0
+20,kiss,5,3,0.6
+20,magic arrow,3,1,0.3333333333333333
+20,magician hat,2,0,0.0
+20,meditation,6,0,0.0
+20,mimic,2,1,0.5
+20,molt,5,1,0.2
+20,paralyze,3,0,0.0
+20,pierce,6,1,0.16666666666666666
+20,plague,3,0,0.0
+20,poison tail,2,0,0.0
+20,power up,4,1,0.25
+20,pumpkin seed,1,0,0.0
+20,recoilless,1,1,1.0
+20,recovery,4,1,0.25
+20,regenerate,1,1,1.0
+20,release,2,0,0.0
+20,revive,2,0,0.0
+20,rigid,2,2,1.0
+20,sap screw,1,0,0.0
+20,shadowstar,1,1,1.0
+20,shooting star,6,0,0.0
+20,skull dagger,7,0,0.0
+20,soul strike,2,1,0.5
+20,spider web,2,0,0.0
+20,sticky,4,1,0.25
+20,stinger,2,1,0.5
+20,terror,3,0,0.0
+20,thunder,7,2,0.2857142857142857
+20,tie up,1,0,0.0
+20,tiger claw,2,2,1.0
+20,typereverse,1,0,0.0
+20,veilguard,2,0,0.0
+20,weakness,5,1,0.2
+20,whisker needle,2,1,0.5
+20,will of wisp,1,0,0.0
+20,wolf fang,8,0,0.0
+30,acid stone,1,0,0.0
+30,afterimage,1,0,0.0
+30,blessed horn,1,0,0.0
+30,counter,1,0,0.0
+30,curse,1,1,1.0
+30,defend,1,1,1.0
+30,despair,1,0,0.0
+30,double strike,1,0,0.0
+30,drain,1,0,0.0
+30,earth castle,1,0,0.0
+30,elemental orb,1,0,0.0
+30,flame wheel,1,0,0.0
+30,gold rush,1,0,0.0
+30,heal,1,1,1.0
+30,jiujitsu,1,1,1.0
+30,magic arrow,1,0,0.0
+30,meditation,1,0,0.0
+30,molt,1,0,0.0
+30,paralyze,1,0,0.0
+30,pierce,1,0,0.0
+30,plague,1,0,0.0
+30,poison tail,1,0,0.0
+30,power up,1,0,0.0
+30,recovery,1,0,0.0
+30,regenerate,1,1,1.0
+30,shooting star,1,0,0.0
+30,skull dagger,1,0,0.0
+30,sticky,1,1,1.0
+30,tiger claw,1,0,0.0
+30,trick or treat,1,0,0.0
+30,whisker needle,1,0,0.0
+30,wolf fang,1,0,0.0

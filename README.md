@@ -50,7 +50,7 @@ The reward is **+1 per floor advanced**. The fixed settings use Adam at 0.0003, 
 | Uniform random | 128 | 3.51 | 13 | 0 |
 | Phase 3B-2 PPO + random shop | 128 | 11.31 | 22 | 0 |
 | Phase 3B-2 PPO + no-edit shop | 128 | 13.39 | 28 | 0 |
-| Phase 3C hybrid | 128 planned | **Pending** | **Pending** | **Pending** |
+| Phase 3C hybrid | 128 | 9.69 | 32 | 0 |
 
 On the matched panel, PPO with random shops gained **7.80 floors on average** (about **222.5%**), winning on 114 seeds, tying on 7 and losing on 7. The evaluation mean peaked at 11.91 at 950,000 episodes before finishing at 11.31. Across the separate million training episodes, the mean was 11.00, the maximum was **51**, and the clear count was **zero**. No-edit reuses the same final Combat and Reward actor and leaves each shop unchanged. Its mean was another 2.08 floors higher. [Training and paired results](docs/combat_rl_1m/training_report.md) · [No-edit reference](docs/constrained_shop_rl_100k/README.md)
 
@@ -68,11 +68,11 @@ The first 5,000 episodes update Combat PPO with uniform rewards and constrained-
 
 The shop follows Gold → Stats → Skills → Mana. It spends on affordable legal deterministic purchases until exhausted and bounds optional rerolls. It uses all available stat points. Each equipped skill first receives at least 15 mana through `ceil(15 / current cost)` uses. Remaining mana is allocated as long as an equipped skill fits, using Q scoring in exploitation and uniform sampling among legal candidates in exploration. The preliminary 100,000-episode experiment informed these constraints and replay changes. Its results remain in the archive and are excluded from final comparisons. [Shop constraint details](docs/constrained_shop_rl.md) · [Preliminary report](docs/constrained_shop_rl_100k/README.md)
 
-**Final Phase 3C results pending.** The final fixed-panel results, independent evaluation, resource use and final adaptation analysis will be reported after the local run completes.
+**Phase 3C completed 1,000,000 training episodes.** There were two training clears and one intermediate fixed-panel clear at 490,000 episodes. The final checkpoint averaged floor 9.69 with zero clears on 128 matched seeds. It gained 6.18 floors against uniform random but trailed PPO with random and no-edit shops by 1.63 and 3.70 floors. An independent final panel and Steam evaluation remain open. [Final results and figures](docs/constrained_shop_rl_1m/README.md)
 
 ## 4. Quantitative performance analysis
 
-| Analysis | Planned reporting |
+| Analysis | Reporting |
 |---|---|
 | Descriptive statistics | Mean, median, standard deviation, quantiles, maximum, clear and timeout rates, and empirical reach by floor |
 | Matched comparisons | Four policies on identical seed pairs; mean and relative floor gains, win/tie/loss, paired standardized effect size |
