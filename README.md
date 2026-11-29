@@ -73,6 +73,19 @@ To avoid waste seen under random shop decisions, Phase 3C constrains gold spendi
 
 *Phase 3B and 3C use identical non-overlapping 25,000-episode training windows. The dashed line is the mean of all one million Phase 3A episodes. The markers show both Phase 3C training clears within the same window.*
 
+| Metric | Phase 3B | Phase 3C |
+|---|---:|---:|
+| Mean furthest floor | 11.003 | 9.841 |
+| Median furthest floor | 11 | 10 |
+| Floor 20 reach rate | 3.454% | **6.534%** |
+| Floor 50 reach count | 1 | **1,636** |
+| Maximum floor reached | 51 | **100** |
+| Training-time clears | 0 | **2** |
+
+Although the mean furthest floor decreased by approximately 10.6% from Phase 3B to Phase 3C, the probability of reaching floor 20 increased by a factor of 1.89. Furthermore, the number of episodes reaching floor 50 increased from 1 to 1,636.
+
+Phase 3B demonstrated more consistent early-game survival, whereas Phase 3C exhibited more frequent early-game failures but substantially greater potential for long-term survival and progression. This improvement in tail performance ultimately enabled successful game clears.
+
 #### Dragon clears and Ella’s two routes
 
 The six floor-100 cases contain five training episodes and one evaluation episode.
@@ -103,7 +116,7 @@ The final 128-seed means were **3.51, 11.31 and 9.69** for 3A, 3B and 3C. The hy
 The simulator and policies produced multiple verified clears, and the policy with the deepest training tail had a lower final mean than Phase 3B. Sparse long-horizon feedback, a changing exploration policy, and interactions among stats, skills, types and mana complicate optimization. The post-processing models describe relationships within the recorded shop cohorts. An independent evaluation panel is needed to check whether policy performance generalizes.
 
 1. **Optimize character builds jointly.** Use the survival and build analyses to propose candidate combinations. Test skill–skill, skill–stat and type interactions, joint allocation of stats and mana, and boss-specific plans.
-2. **Target a stable simulator clear rate of at least 90%.** Incorporate promising build strategies into Reward and Shop policy learning. Improve exploration and assess generalization on independent seeds.
+2. **Target a stable simulator clear rate of at least 90%.** Preserve Phase 3C's ability to build for deep runs while improving the consistency of early-game survival. Incorporate promising build strategies into Reward and Shop policy learning, and evaluate early survival, deep-floor reach and clear rates on independent seeds.
 3. **Transfer to the Steam release.** Extract observable state, connect the policy to a macro-based gameplay interface, and measure automated full-run clears in Steam.
 
 ![Roadmap from Phase 4 build analysis through joint build optimization and reinforcement learning to Steam automation](docs/figures/future_work_roadmap.png)
